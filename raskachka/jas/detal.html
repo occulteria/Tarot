@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Тренажёр 4 «Удержание детали». Модуль «Ясновидение». Occulteria</title>
+<style>
+:root{--light:#F3EDE5;--dark:#161616;--acc:#DF481A;--mid:#8a8378;--line:#d9d0c4;--paper:#fff9f1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--light);color:var(--dark);font-family:"Times New Roman",Times,"Liberation Serif",serif;font-size:18px;line-height:1.45}
+body{-webkit-tap-highlight-color:transparent}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid)}
+h1{font-weight:normal;font-size:40px;line-height:1.05;margin:10px 0 8px}
+h1 span{color:var(--acc)}
+h2{font-weight:normal;font-size:28px;margin:4px 0 10px}
+h3{font-weight:normal;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:18px 0 6px}
+p{margin:0 0 10px}
+.lead{font-size:19px;max-width:660px}
+.note{font-size:15px;color:#4a463f}
+ol.how{margin:6px 0 12px 22px;font-size:17px}ol.how li{margin:4px 0}
+.steps{display:flex;border-top:1px solid var(--dark);border-bottom:1px solid var(--dark);margin:20px 0 22px}
+.steps div{flex:1;padding:9px 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);border-right:1px solid var(--line)}
+.steps div:last-child{border-right:none}
+.steps div b{display:block;font-weight:normal;font-size:20px;letter-spacing:0;color:var(--line)}
+.steps div.on{background:var(--dark);color:var(--light)}.steps div.on b{color:var(--acc)}
+.steps div.done b{color:var(--dark)}
+.stage{display:none}.stage.on{display:block}
+.btn{display:inline-block;background:var(--dark);color:var(--light);border:none;padding:13px 24px;font:inherit;font-size:16px;letter-spacing:.08em;cursor:pointer;margin:6px 8px 6px 0}
+.btn:disabled{opacity:.3;cursor:default}
+.btn.ghost{background:none;color:var(--dark);border:1px solid var(--dark)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 12px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts button{background:#fff;border:1px solid var(--dark);font:inherit;font-size:16px;padding:11px 6px;cursor:pointer;color:var(--dark);line-height:1.25}
+.opts button small{display:block;font-size:13px;color:var(--mid)}
+.opts button.on{background:var(--dark);color:var(--light)}.opts button.on small{color:#cfc6bb}
+.box{border:1px solid var(--dark);background:var(--paper);padding:14px 16px;margin:12px 0}
+.box .l{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:6px}
+.code{font-size:40px;letter-spacing:.12em;line-height:1.1}
+.prog{font-size:15px;letter-spacing:.14em;color:var(--mid);text-transform:uppercase}
+.prog b{color:var(--acc);font-weight:normal}
+.locked{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:4px 0 10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sw button{position:relative;border:1px solid var(--dark);background:#fff;padding:0;cursor:pointer;text-align:left;font:inherit}
+.sw button .c{display:block;line-height:0}.sw button .c svg{width:100%;height:auto;display:block}
+.sw button .n{display:block;padding:6px 10px;font-size:15px}
+.sw button .r{position:absolute;top:8px;left:8px;width:36px;height:36px;border-radius:50%;background:var(--dark);color:var(--light);font-size:20px;line-height:36px;text-align:center;display:none}
+.sw button.ranked .r{display:block}
+.sw button.r1 .r{background:var(--acc)}
+.sw.lock button{cursor:default}
+.sw button.target{outline:5px solid var(--acc);outline-offset:3px}
+.sw button.target .n:after{content:" · цель";color:var(--acc)}
+.res{border-left:3px solid var(--acc);padding:6px 0 6px 16px;margin:16px 0}
+.res .big{font-size:30px;line-height:1.1}
+.tag{display:inline-block;border:1px solid var(--dark);padding:5px 10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:8px 0}
+td,th{border-top:1px solid var(--line);padding:7px 6px;text-align:left;font-weight:normal}
+th{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid)}
+.dot{display:inline-block;width:14px;height:14px;border:1px solid var(--dark);vertical-align:-2px;margin-right:6px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;border-bottom:1px solid var(--dark);margin:10px 0 4px}
+.bars div{flex:1;max-width:34px;background:var(--dark);position:relative}
+.bars div.hi{background:var(--acc)}
+.bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px;color:var(--mid)}
+.chance{position:relative;height:0;border-top:1px dashed var(--acc)}
+.foot{font-size:13px;color:var(--mid);margin-top:30px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:600px){h1{font-size:31px}.wrap{padding:20px 14px 50px}.steps div{font-size:9px;letter-spacing:.08em;padding:7px 3px}.opts{grid-template-columns:1fr 1fr}}
+.imp{border-top:1px solid var(--line);padding:8px 0}
+.imp .t{font-size:17px;margin-bottom:6px}
+.marks{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.marks button{background:#fff;border:1px solid var(--dark);font:inherit;font-size:14px;padding:8px 2px;cursor:pointer}
+.marks button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:6px 0 12px}
+.chips button{background:#fff;border:1px solid var(--dark);font:inherit;font-size:16px;padding:10px 6px;cursor:pointer}
+.chips button.on{background:var(--dark);color:var(--light)}
+.st{font-size:15px}.st small{color:var(--mid)}.st th{font-size:10px;letter-spacing:.1em}
+.ok{color:var(--acc)}.no{color:var(--mid)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:min(420px,58vh);margin:10px auto;background:var(--dark);padding:6px}
+.grid div{aspect-ratio:1;background:#2a2622;display:flex;align-items:center;justify-content:center;position:relative}
+.grid div svg{width:78%;height:78%}
+.grid.pick div{cursor:pointer}.grid.pick div:hover{outline:2px solid var(--acc)}
+.grid div.hl{outline:4px solid var(--acc);outline-offset:-4px}
+.grid div.ok{outline:4px solid #6fae6f;outline-offset:-4px}.grid div.bad{outline:4px solid var(--acc);outline-offset:-4px}
+.hold{background:var(--dark);color:var(--light);text-align:center;padding:60px 20px;margin:10px 0}
+.hold .t{font-size:56px;color:var(--acc)}
+.qopts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.qopts button{background:#fff;border:1px solid var(--dark);font:inherit;font-size:15px;padding:8px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.qopts button svg{width:38px!important;height:38px!important}
+.qopts button.ok{background:#e3f1e3}.qopts button.bad{background:#f6d9cf}
+@media(max-width:600px){.qopts{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head><body><div class="wrap">
+<div class="kicker">Occulteria · Раскачка восприятия · Модуль «Ясновидение» · Тренажёр 4</div>
+<h1>Удержание <span>детали</span></h1>
+<p class="lead">Тренажёр на несколько секунд показывает поле из девяти клеток, в некоторых стоят цветные фигуры. Потом поле закрывается, вы закрываете глаза и держите картинку на внутреннем экране. Когда прозвучит тихий сигнал, откройте глаза и ответьте, что и где было. Это тренировка своего экрана: устойчивости, ширины и деталей.</p>
+<div class="steps"><div data-s="1"><b>1</b>Настройка</div><div data-s="2"><b>2</b>Смотреть</div><div data-s="3"><b>3</b>Держать</div><div data-s="4"><b>4</b>Ответ</div><div data-s="5"><b>5</b>Итог</div></div>
+
+<div class="stage" id="s1">
+<h2>Настройка серии</h2>
+<h3>Сколько фигур</h3>
+<div class="opts" id="cnt"><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button></div>
+<h3>Сколько держать с закрытыми глазами</h3>
+<div class="opts" id="hold"><button data-v="5">5 секунд</button><button data-v="15" class="on">15 секунд</button><button data-v="30">30 секунд</button></div>
+<h3>Длина серии</h3>
+<div class="opts" id="len"><button data-v="5">5 полей</button><button data-v="10" class="on">10 полей</button><button data-v="20">20 полей</button></div>
+<h3>Как проходить</h3>
+<ol class="how">
+<li>Перед серией пройдите вход из Аудио 4 «Расширение зрительного поля» или его короткую версию: опора в основании позвоночника, Муладхаре, мягкое межбровье, Аджна, широкий спокойный экран.</li>
+<li>Нажмите «Показать поле». Смотрите на него три секунды мягко, целиком, как на весь экран сразу. Не проговаривайте фигуры словами.</li>
+<li>Когда поле закроется, закройте глаза и держите картинку. Если она гаснет, мягко верните её. Перед возвращением можно коротко опуститься вниманием в Муладхару.</li>
+<li>Прозвучит тихий сигнал. Откройте глаза и ответьте на три вопроса: какая фигура, какого цвета, где стояла.</li>
+<li>Начинайте с трёх фигур и пятнадцати секунд. Если ответов верно больше восьми из десяти, прибавьте фигуру или время.</li>
+</ol>
+<p class="note">Включите звук: сигнал подсказывает, когда открыть глаза. Если звука нет, держите картинку, пока не захочется открыть глаза, и нажмите «Ответить».</p>
+<button class="btn" id="startBtn">Начать серию</button>
+<div id="histBox"></div>
+</div>
+
+<div class="stage" id="s2">
+<div class="prog" id="prog2"></div>
+<div id="pre2"><h2>Поле закрыто</h2><p>Войдите в состояние. Когда будете готовы, нажмите кнопку: поле появится на три секунды.</p><button class="btn" id="showBtn">Показать поле</button></div>
+<div id="view" style="display:none"><div class="grid" id="g1"></div><p class="note" style="text-align:center">Смотрите мягко, на всё поле сразу.</p></div>
+</div>
+
+<div class="stage" id="s3">
+<div class="hold"><div>Закройте глаза и держите картинку</div><div class="t" id="tm"></div><div class="note" style="color:#cfc6bb">Сигнал прозвучит в конце</div></div>
+<button class="btn ghost" id="earlyBtn">Ответить</button>
+</div>
+
+<div class="stage" id="s4">
+<div class="prog" id="prog4"></div>
+<div id="qbox"></div>
+<div id="after" style="display:none"><div class="res" id="itemRes"></div><div class="grid" id="g2"></div><button class="btn" id="nextBtn">Следующее поле</button></div>
+</div>
+
+<div class="stage" id="s5"><h2>Итог серии</h2><div id="sum"></div><button class="btn" id="againBtn">Новая серия</button></div>
+
+<div class="foot">Случайность берётся из криптографического генератора браузера. История серий хранится только в этом браузере на этом устройстве. Модуль «Ясновидение», урок 4 «Мозг и зрительное воображение», главы 3, 15, 16.</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='occulteria_jas04_det',HKEY='occulteria_jas04_hist';
+const SH=[['круг','<circle cx="50" cy="50" r="38"/>'],['квадрат','<rect x="16" y="16" width="68" height="68"/>'],['треугольник','<polygon points="50,10 90,86 10,86"/>'],['ромб','<polygon points="50,8 92,50 50,92 8,50"/>'],['крест','<polygon points="38,10 62,10 62,38 90,38 90,62 62,62 62,90 38,90 38,62 10,62 10,38 38,38"/>'],['полумесяц','<path d="M62,10 A40,40 0 1,0 62,90 A30,30 0 1,1 62,10 Z"/>']];
+const CO=[['красный','#D9442B'],['синий','#3E6FD1'],['жёлтый','#E8C53A'],['зелёный','#4E9A52'],['белый','#F3EDE5'],['фиолетовый','#8A5BC2']];
+const CELL=['слева вверху','сверху посередине','справа вверху','слева посередине','в центре','справа посередине','слева внизу','снизу посередине','справа внизу'];
+function svg(s,c,col){return `<svg viewBox="0 0 100 100" style="width:100%;height:auto;display:block"><g fill="${col||CO[c][1]}">${SH[s][1]}</g></svg>`}
+function rint(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+let st={stage:1,cnt:3,hold:15,n:10,items:[],i:0};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s)st=JSON.parse(s)}catch(e){}}
+function hist(){try{return JSON.parse(localStorage.getItem(HKEY)||'[]')}catch(e){return[]}}
+function binomTail(k,n,p){let s=0;for(let i=k;i<=n;i++){let c=1;for(let j=0;j<i;j++)c=c*(n-j)/(j+1);s+=c*Math.pow(p,i)*Math.pow(1-p,n-i)}return s}
+function steps(n){document.querySelectorAll('.steps div').forEach(d=>{const s=+d.dataset.s;d.classList.toggle('on',s===n);d.classList.toggle('done',s<n)})}
+let timer=null;
+function stage(n){st.stage=n;save();document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('on',s.id==='s'+n));steps(n);window.scrollTo(0,0);
+ if(n===1)$('histBox').innerHTML=histHtml();if(n===2)show2();if(n===3)hold();if(n===4)showQ();if(n===5)summary()}
+['cnt','hold','len'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st[id==='len'?'n':id]=+b.dataset.v;save()}));
+let actx=null;function beep(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=528;g.gain.setValueAtTime(0,actx.currentTime);g.gain.linearRampToValueAtTime(.18,actx.currentTime+.08);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+1.6);o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+1.7)}catch(e){}try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+$('startBtn').onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}st.items=[];st.i=0;st.t0=new Date().toLocaleString('ru-RU');stage(2)};
+function grid(el,it,mode){el.innerHTML=[...Array(9).keys()].map(k=>{const f=it.f.find(x=>x.p===k);return `<div data-k="${k}">${f&&mode!=='empty'?svg(f.s,f.c):''}</div>`}).join('')}
+function show2(){$('prog2').innerHTML=`Поле <b>${st.i+1}</b> из ${st.n} · фигур ${st.cnt} · держать ${st.hold} с`;$('pre2').style.display='block';$('view').style.display='none'}
+$('showBtn').onclick=()=>{const cells=shuffle([...Array(9).keys()]).slice(0,st.cnt);const f=cells.map(p=>({p,s:rint(SH.length),c:rint(CO.length)}));
+ const ff=shuffle(f.slice());const q=ff[0],q2=ff[1%ff.length],q3=ff[2%ff.length];
+ const it={f,qs:[{t:'s',p:q.p},{t:'c',p:q2.p},{t:'p',s:q3.s,c:q3.c,p:q3.p}],ans:[],done:false};st.items[st.i]=it;save();
+ $('pre2').style.display='none';$('view').style.display='block';grid($('g1'),it);$('view').scrollIntoView({block:'center'});setTimeout(()=>{if(st.stage===2)stage(3)},3000)};
+function hold(){let t=st.hold;$('tm').textContent=t;clearInterval(timer);timer=setInterval(()=>{t--;$('tm').textContent=Math.max(t,0);if(t<=0){clearInterval(timer);beep();stage(4)}},1000)}
+$('earlyBtn').onclick=()=>{clearInterval(timer);stage(4)};
+function showQ(){const it=st.items[st.i];$('prog4').innerHTML=`Поле <b>${st.i+1}</b> из ${st.n}`;
+ const k=it.ans.length;$('after').style.display=it.done?'block':'none';
+ if(it.done){$('qbox').innerHTML='';itemRes(it);return}
+ const q=it.qs[k];let h=`<h2>Вопрос ${k+1} из 3</h2>`;
+ if(q.t==='s'){h+=`<p>Какая фигура стояла ${CELL[q.p]}? Клетка отмечена.</p><div class="grid" id="gq"></div><div class="qopts">`+opt4(q,'s').map(v=>`<button data-v="${v}">${svg(v,0,'#161616')}${SH[v][0]}</button>`).join('')+`</div>`}
+ else if(q.t==='c'){h+=`<p>Какого цвета была фигура ${CELL[q.p]}?</p><div class="grid" id="gq"></div><div class="qopts">`+opt4(q,'c').map(v=>`<button data-v="${v}"><svg viewBox="0 0 100 100"><rect x="10" y="10" width="80" height="80" fill="${CO[v][1]}" stroke="#161616" stroke-width="3"/></svg>${CO[v][0]}</button>`).join('')+`</div>`}
+ else {h+=`<p>Где стояла эта фигура? Нажмите на клетку.</p><div style="width:70px;margin:6px auto;background:#2a2622;padding:6px">${svg(q.s,q.c)}</div><div class="grid pick" id="gq"></div>`}
+ $('qbox').innerHTML=h;const gq=$('gq');grid(gq,it,'empty');
+ if(q.t!=='p'){gq.querySelector(`[data-k="${q.p}"]`).classList.add('hl');$('qbox').querySelectorAll('.qopts button').forEach(b=>b.onclick=()=>answer(+b.dataset.v))}
+ else gq.querySelectorAll('div').forEach(d=>d.onclick=()=>answer(+d.dataset.k))}
+function opt4(q,t){const it=st.items[st.i];const f=it.f.find(x=>x.p===q.p);const right=t==='s'?f.s:f.c;const N=t==='s'?SH.length:CO.length;
+ if(!q.o){q.o=shuffle([right].concat(shuffle([...Array(N).keys()].filter(x=>x!==right)).slice(0,3)));save()}return q.o}
+function answer(v){const it=st.items[st.i];const q=it.qs[it.ans.length];const f=it.f.find(x=>x.p===q.p);
+ const right=q.t==='s'?f.s:q.t==='c'?f.c:q.p;it.ans.push({v,ok:v===right,p:q.t==='p'?1/9:.25});if(it.ans.length===3)it.done=true;save();showQ()}
+function itemRes(it){const k=it.ans.filter(a=>a.ok).length;const L={s:'фигура',c:'цвет',p:'место'};
+ $('itemRes').innerHTML=`<div class="big">${k} из 3 верно</div><div class="note">${it.qs.map((q,i)=>`${L[q.t]}: <span class="${it.ans[i].ok?'ok':'no'}">${it.ans[i].ok?'верно':'неверно'}</span>`).join(' · ')}. Так выглядело поле:</div>`;grid($('g2'),it)}
+$('nextBtn').onclick=()=>{if(st.i+1<st.n){st.i++;save();stage(2)}else{finish();stage(5)}};
+function tally(items){const g={s:[0,0,0],c:[0,0,0],p:[0,0,0]};items.forEach(it=>it.qs.forEach((q,i)=>{const a=it.ans[i];if(!a)return;const r=g[q.t];r[0]++;if(a.ok)r[1]++;r[2]+=a.p}));return g}
+function finish(){const h=hist();h.push({t:st.t0,cnt:st.cnt,hold:st.hold,n:st.n,g:tally(st.items)});try{localStorage.setItem(HKEY,JSON.stringify(h))}catch(e){}}
+function pct(x){return Math.round(x*100)+' %'}
+function vd(h,n,p){if(!n)return '';const pv=binomTail(h,n,p);return pv<.05?'заметно выше случая':pv<.2?'немного выше случая':'на уровне случая'}
+function table(g){const L={s:'Фигура',c:'Цвет',p:'Место'};return `<table class="st"><tr><th>Вопрос</th><th>Верно</th><th>Случайно</th><th>Вывод</th></tr>${['s','c','p'].map(k=>{const r=g[k];if(!r[0])return '';return `<tr><td>${L[k]}</td><td>${r[1]} из ${r[0]}<br><small>${pct(r[1]/r[0])}</small></td><td>${pct(r[2]/r[0])}</td><td>${vd(r[1],r[0],r[2]/r[0])}</td></tr>`}).join('')}</table>`}
+function summary(){const g=tally(st.items);const tot=g.s[1]+g.c[1]+g.p[1],all=g.s[0]+g.c[0]+g.p[0];const r=tot/all;
+ let adv=r>=.8?`Верно ${pct(r)}. Можно усложнить: прибавьте фигуру или время удержания.`:r>=.55?`Верно ${pct(r)}. Хороший рабочий уровень, оставьте настройку ещё на несколько серий.`:`Верно ${pct(r)}. Облегчите: меньше фигур или короче удержание. Проверьте опору и мягкость внимания.`;
+ $('sum').innerHTML=`<div class="res"><div class="big">${tot} из ${all} ответов верно</div><div class="note">Фигур ${st.cnt}, удержание ${st.hold} с, полей ${st.items.length}. Начало ${st.t0}.</div></div><p>${adv}</p><h3>По видам вопросов</h3>${table(g)}<p class="note">Если место держится лучше фигуры и цвета, ваш экран сильнее пространственный. Если цвет и фигура лучше места, сильнее предметный. Урок 4, глава 9.</p>`+histHtml()}
+function histHtml(){const h=hist();if(!h.length)return '';const H=h.slice(-20);
+ const bars=H.map(x=>{const t=x.g.s[1]+x.g.c[1]+x.g.p[1],a=x.g.s[0]+x.g.c[0]+x.g.p[0];const r=a?t/a:0;return `<div class="${r>=.8?'hi':''}" style="height:${Math.max(3,r*100)}%"><span>${x.cnt}·${x.hold}</span></div>`}).join('');
+ return `<h3>Все серии в этом браузере</h3><div class="bars">${bars}</div><p class="note">Столбик одна серия: доля верных ответов. Подпись: фигур · секунд удержания. Оранжевые 80 % и выше.</p>`}
+$('againBtn').onclick=()=>{st.items=[];st.i=0;stage(1)};
+load();['cnt','hold'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st[id])));document.querySelectorAll('#len button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.n));
+if(st.stage===3)st.stage=4;stage(st.stage||1);
+</script></body></html>
