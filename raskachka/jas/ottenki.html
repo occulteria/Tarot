@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Тренажёр 6 «Оттенки цели». Модуль «Ясновидение». Occulteria</title>
+<style>
+:root{--light:#F3EDE5;--dark:#161616;--acc:#DF481A;--mid:#8a8378;--line:#d9d0c4;--paper:#fff9f1;--ok:#2f6b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--light);color:var(--dark);font-family:"Times New Roman",Times,"Liberation Serif",serif;font-size:18px;line-height:1.45}
+body{-webkit-tap-highlight-color:transparent}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid)}
+h1{font-weight:normal;font-size:40px;line-height:1.05;margin:10px 0 8px}h1 span{color:var(--acc)}
+h2{font-weight:normal;font-size:28px;margin:4px 0 10px}
+h3{font-weight:normal;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:16px 0 6px}
+p{margin:0 0 10px}.lead{font-size:19px;max-width:680px}.note{font-size:15px;color:#4a463f}
+ol.how{margin:6px 0 12px 22px;font-size:17px}ol.how li{margin:4px 0}
+.steps{display:flex;border-top:1px solid var(--dark);border-bottom:1px solid var(--dark);margin:20px 0 22px}
+.steps div{flex:1;padding:9px 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);border-right:1px solid var(--line)}
+.steps div:last-child{border-right:none}.steps div b{display:block;font-weight:normal;font-size:20px;letter-spacing:0;color:var(--line)}
+.steps div.on{background:var(--dark);color:var(--light)}.steps div.on b{color:var(--acc)}.steps div.done b{color:var(--dark)}
+.stage{display:none}.stage.on{display:block}
+.btn{display:inline-block;background:var(--dark);color:var(--light);border:none;padding:13px 22px;font:inherit;font-size:16px;letter-spacing:.06em;cursor:pointer;margin:6px 8px 6px 0}
+.btn:disabled{opacity:.3;cursor:default}.btn.ghost{background:none;color:var(--dark);border:1px solid var(--dark)}.btn.acc{background:var(--acc)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px}.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts button{background:#fff;border:1px solid var(--dark);font:inherit;font-size:15px;padding:10px 4px;cursor:pointer;color:var(--dark);line-height:1.2}
+.opts button small{display:block;font-size:12px;color:var(--mid)}
+.opts button.on{background:var(--dark);color:var(--light)}.opts button.on small{color:#cfc6bb}
+.box{border:1px solid var(--dark);background:var(--paper);padding:14px 16px;margin:12px 0}
+.box .l{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:6px}
+.code{font-size:40px;letter-spacing:.12em;line-height:1.1}
+.prog{font-size:15px;letter-spacing:.14em;color:var(--mid);text-transform:uppercase}.prog b{color:var(--acc);font-weight:normal}
+.locked{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:4px 0 10px}
+.part{border-left:3px solid var(--dark);padding:2px 0 2px 14px;margin:14px 0}
+.part .hd{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+.wheel{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.wheel svg{width:190px;height:190px}
+.wheel path{cursor:pointer;stroke:#F3EDE5;stroke-width:2}
+.wheel path.on{stroke:#161616;stroke-width:5}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sw button{position:relative;border:1px solid var(--dark);background:#fff;padding:0;cursor:pointer;text-align:left;font:inherit}
+.sw button svg{width:100%;height:auto;display:block}
+.sw button .n{display:block;padding:6px 10px;font-size:15px}
+.sw button.pick{outline:4px solid var(--dark);outline-offset:2px}
+.sw button.target{outline:5px solid var(--acc);outline-offset:3px}.sw button.target .n:after{content:" · цель";color:var(--acc)}
+.sw.lock button{cursor:default}
+.res{border-left:3px solid var(--acc);padding:6px 0 6px 16px;margin:16px 0}.res .big{font-size:30px;line-height:1.1}
+.tag{display:inline-block;border:1px solid var(--dark);padding:5px 10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+td,th{border-top:1px solid var(--line);padding:7px 5px;text-align:left;font-weight:normal;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.y{color:var(--ok)}.x{color:var(--acc)}
+.chip{display:inline-block;width:18px;height:18px;border:1px solid #0003;vertical-align:-4px;margin-right:6px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;border-bottom:1px solid var(--dark);margin:18px 0 4px}
+.bars div{flex:1;max-width:34px;background:var(--dark);position:relative}.bars div.hi{background:var(--acc)}
+.bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px;color:var(--mid)}
+.timer{font-size:46px;letter-spacing:.1em}
+.foot{font-size:13px;color:var(--mid);margin-top:30px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:600px){h1{font-size:31px}.wrap{padding:20px 14px 50px}.steps div{font-size:9px;letter-spacing:.06em;padding:7px 2px}.opts{grid-template-columns:1fr 1fr}.wheel svg{width:170px;height:170px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Occulteria · Раскачка восприятия · Модуль «Ясновидение» · Тренажёр 6</div>
+<h1>Оттенки <span>цели</span></h1>
+<p class="lead">Тренажёр загадывает цвет и прячет его. Вы с закрытыми глазами ждёте первого цвета на экране и запоминаете его без слова. Потом отмечаете его по свойствам: светлота, тепло, место на круге оттенков, насыщенность. Отметки закрываются, и только после этого появляются четыре варианта. Тренажёр считает каждое свойство отдельно и сравнивает со случаем.</p>
+
+<div class="steps"><div data-s="1"><b>1</b>Настройка</div><div data-s="2"><b>2</b>Сессия</div><div data-s="3"><b>3</b>Отметки</div><div data-s="4"><b>4</b>Выбор</div><div data-s="5"><b>5</b>Итог</div></div>
+
+<!-- 1 -->
+<div class="stage" id="s1">
+<h2>Настройка серии</h2>
+<h3>Уровень</h3>
+<div class="opts two" id="lvl">
+<button data-v="p" class="on">Пятно<small>один ровный цвет</small></button>
+<button data-v="s">Сцена<small>фон и пятно, у каждого свой цвет</small></button>
+</div>
+<h3>Длина серии</h3>
+<div class="opts three" id="len"><button data-v="5">5 целей</button><button data-v="10" class="on">10 целей</button><button data-v="20">20 целей</button></div>
+<h3>Как проходить</h3>
+<ol class="how">
+<li>Перед серией пройдите Аудио 6 «Цвет без предмета» или короткий вход: минута без яркого света, внимание к основанию позвоночника, Муладхаре, расслабленные лоб и макушка, Сахасрара, спокойное межбровье, Аджна, взгляд на свой фон экрана.</li>
+<li>Нажмите «Загадать цель». Цвет выбирается случайно в эту секунду и сразу закрывается.</li>
+<li>Закройте глаза и не открывайте до конца сессии. Скажите про себя «Пусть придёт» и ждите первого цвета до двух минут. Задайте ему три вопроса: светлее или темнее, теплее или холоднее, ярче или глуше. Запоминайте видом, без слова и без названия предмета.</li>
+<li>Откройте глаза и отметьте свойства. Если свойство не пришло, оставьте его пустым: «не знаю» честнее догадки. На круге оттенков можно выбрать один сектор или два соседних.</li>
+<li>Нажмите «Закрыть отметки». Только тогда откроются четыре варианта, выберите один.</li>
+</ol>
+<p class="note">На круге нет названий: слово тянет за собой яркий образец из памяти. Варианты подобраны так, что каждый отличается от цели своим свойством: светлотой, оттенком или насыщенностью. Переходите на уровень «Сцена», когда светлота и тепло у вас стабильно выше случая.</p>
+<button class="btn" id="startBtn">Начать серию</button>
+<div id="histBox"></div>
+</div>
+
+<!-- 2 -->
+<div class="stage" id="s2">
+<div class="prog" id="prog"></div>
+<div id="pause" style="display:none">
+<h2>Пауза между целями</h2>
+<p>Закройте глаза, опустите внимание в Муладхару, в основание позвоночника, и посмотрите на свой фон, пока он не станет обычным. Цвет прошлой цели не должен перейти в новую.</p>
+<div class="timer" id="timer"></div>
+</div>
+<div id="pre">
+<h2>Цель ещё не загадана</h2>
+<p>Войдите в состояние. Когда будете готовы, нажмите кнопку: цвет выберется случайно и закроется.</p>
+<button class="btn" id="drawBtn">Загадать цель</button>
+</div>
+<div id="post" style="display:none">
+<div class="locked">Цель загадана и закрыта</div>
+<div class="box"><span class="l">Номер цели</span><div class="code" id="code"></div><p class="note" style="margin-top:6px">Посмотрите на номер, закройте глаза и скажите про себя: «Пусть придёт». Какой цвет у этой цели?</p></div>
+<p class="note">Глаза закрыты до конца сессии. Первый цвет запоминайте сразу: светлее или темнее, теплее или холоднее, ярче или глуше.</p>
+<button class="btn" id="endBtn">Сессия закончена</button>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="stage" id="s3">
+<div class="prog" id="prog3"></div>
+<h2>Отметки</h2>
+<p class="note">Отмечайте то, что пришло. Пустое свойство не считается ошибкой и не участвует в счёте.</p>
+<div id="marks"></div>
+<button class="btn ghost" id="noneBtn">Ничего не пришло</button>
+<button class="btn acc" id="lockBtn">Закрыть отметки и показать варианты</button>
+</div>
+
+<!-- 4 -->
+<div class="stage" id="s4">
+<div class="prog" id="prog4"></div>
+<h2 id="h4t">Выберите вариант</h2>
+<div class="box" id="carry"></div>
+<p class="note" id="pickHint">Выбирайте сначала по светлоте и теплу, потом по оттенку, насыщенность последней.</p>
+<div class="sw" id="sw"></div>
+<button class="btn" id="okBtn" disabled>Подтвердить выбор</button>
+<div id="after" style="display:none"><div class="res" id="itemRes"></div><div id="check"></div><button class="btn" id="nextBtn">Следующая цель</button></div>
+</div>
+
+<!-- 5 -->
+<div class="stage" id="s5">
+<h2>Итог серии</h2>
+<div id="sum"></div>
+<button class="btn" id="againBtn">В начало</button>
+</div>
+
+<div class="foot">Случайность берётся из криптографического генератора браузера. История и профиль хранятся только в этом браузере на этом устройстве. Модуль «Ясновидение», урок 6 «Цвет», главы 2, 10 и 14.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='occulteria_jas06_pos',HKEY='occulteria_jas06_hist',LKEY='occulteria_jas06_log';
+const LV=[.78,.52,.28],SV=[.82,.48,.16];
+const LN=['светлое','среднее','тёмное'],SN=['яркое','среднее','глухое'],WN=['тёплое','нейтральное','холодное'];
+function warmOf(h){return [0,1,2,3,4].includes(h)?0:[5,6,11].includes(h)?1:2}
+const WFREQ=[5/12,3/12,4/12];
+function rint(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function rnd(){return rint(100000)/100000}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function hsl(c){return `hsl(${c.hue.toFixed(0)},${Math.round(c.sat*100)}%,${Math.round(c.lit*100)}%)`}
+function mk(h,l,s){return{h,l,s,hue:(h*30+(rnd()*24-12)+360)%360,lit:LV[l]+(rnd()*.06-.03),sat:SV[s]+(rnd()*.08-.04)}}
+function randC(){return mk(rint(12),rint(3),rint(3))}
+function cdist(a,b){const d=Math.abs(a-b)%12;return Math.min(d,12-d)}
+function binomTail(k,n,p){if(n>400){const m=n*p,sd=Math.sqrt(n*p*(1-p))||1,z=(k-.5-m)/sd;const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),q=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?q:1-q}let s=0;for(let i=k;i<=n;i++){let c=1;for(let j=0;j<i;j++)c=c*(n-j)/(j+1);s+=c*Math.pow(p,i)*Math.pow(1-p,n-i)}return s}
+function verdict(h,n,p){if(!n)return 'нет отметок';const pv=binomTail(h,n,p);if(pv<.05)return 'заметно выше случая';if(pv<.2)return 'немного выше случая';if(h<n*p-Math.sqrt(n*p*(1-p)))return 'ниже случая';return 'на уровне случая'}
+function pct(x){return Math.round(x*100)+' %'}
+function f1(x){return x.toFixed(1).replace('.',',')}
+
+let st={stage:1,lvl:'p',n:10,items:[],i:0};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s)st=JSON.parse(s)}catch(e){}}
+function getJ(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+function putJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function steps(n){document.querySelectorAll('.steps div').forEach(d=>{const s=+d.dataset.s;d.classList.toggle('on',s===n);d.classList.toggle('done',s<n)})}
+function stage(n){st.stage=n;save();document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('on',s.id==='s'+n));steps(n);window.scrollTo(0,0);
+ if(n===1)$('histBox').innerHTML=histHtml();if(n===2)showItem();if(n===3)showMarks();if(n===4)showChoice();if(n===5)summary()}
+function sel(id,f){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f(b.dataset.v)})}
+sel('lvl',v=>st.lvl=v);sel('len',v=>st.n=+v);
+$('startBtn').onclick=()=>{st.items=[];st.i=0;st.t0=new Date().toLocaleString('ru-RU');st.saved=false;st.pauseUntil=0;stage(2)};
+function cur(){return st.items[st.i]}
+function parts(){return st.lvl==='s'?['bg','sp']:['sp']}
+function pname(p){return p==='bg'?'Фон':(st.lvl==='s'?'Пятно':'Цвет')}
+let tmr=null;
+function showItem(){$('prog').innerHTML=`Цель <b>${st.i+1}</b> из ${st.n}`;const it=cur();clearInterval(tmr);
+ const wait=Math.max(0,Math.ceil(((st.pauseUntil||0)-Date.now())/1000));
+ if(!it&&wait>0){$('pause').style.display='block';$('pre').style.display='none';$('post').style.display='none';
+  const tick=()=>{const w=Math.max(0,Math.ceil((st.pauseUntil-Date.now())/1000));$('timer').textContent=w+' с';if(w<=0){clearInterval(tmr);showItem()}};tick();tmr=setInterval(tick,500);return}
+ $('pause').style.display='none';$('pre').style.display=it?'none':'block';$('post').style.display=it?'block':'none';if(it)$('code').textContent=it.code}
+$('drawBtn').onclick=()=>{const t={sp:randC()};if(st.lvl==='s'){t.bg=randC();while(cdist(t.bg.h,t.sp.h)<2&&t.bg.l===t.sp.l)t.bg=randC();t.x=20+rint(60);t.y=25+rint(50)}
+ st.items[st.i]={code:String(1000+rint(9000)),t,marks:{bg:emptyM(),sp:emptyM()},none:false,locked:false,pick:null};save();showItem()};
+function emptyM(){return{l:null,w:null,h:[],s:null}}
+$('endBtn').onclick=()=>stage(3);
+function wheelSvg(sel,pid){let s=`<svg viewBox="-100 -100 200 200">`;for(let i=0;i<12;i++){const a0=(i*30-15-90)*Math.PI/180,a1=(i*30+15-90)*Math.PI/180,r=96,r0=34;
+ s+=`<path data-p="${pid}" data-h="${i}" class="${sel.includes(i)?'on':''}" d="M${(r0*Math.cos(a0)).toFixed(1)},${(r0*Math.sin(a0)).toFixed(1)} L${(r*Math.cos(a0)).toFixed(1)},${(r*Math.sin(a0)).toFixed(1)} A${r},${r} 0 0 1 ${(r*Math.cos(a1)).toFixed(1)},${(r*Math.sin(a1)).toFixed(1)} L${(r0*Math.cos(a1)).toFixed(1)},${(r0*Math.sin(a1)).toFixed(1)} A${r0},${r0} 0 0 0 ${(r0*Math.cos(a0)).toFixed(1)},${(r0*Math.sin(a0)).toFixed(1)}Z" fill="hsl(${i*30},68%,52%)"/>`}
+ return s+'<circle r="30" fill="#8a8378"/></svg>'}
+function optRow(pid,key,names,val){return `<div class="opts three" data-p="${pid}" data-k="${key}">${names.map((n,i)=>`<button data-v="${i}" class="${val===i?'on':''}">${n}</button>`).join('')}</div>`}
+function showMarks(){const it=cur();$('prog3').innerHTML=`Цель <b>${st.i+1}</b> из ${st.n} · номер ${it.code}`;
+ if(it.none){$('marks').innerHTML='<div class="box"><span class="l">Ничего не пришло</span><p class="note">Выбор будет наугад, свойства не считаются. Это честный результат.</p><button class="btn ghost" id="undo">Всё-таки что-то было</button></div>';$('undo').onclick=()=>{it.none=false;save();showMarks()};$('noneBtn').style.display='none';return}
+ $('noneBtn').style.display='inline-block';
+ $('marks').innerHTML=parts().map(p=>{const m=it.marks[p];return `<div class="part"><div class="hd">${pname(p)}</div>
+ <h3>Светлота</h3>${optRow(p,'l',LN,m.l)}<h3>Тепло</h3>${optRow(p,'w',WN,m.w)}
+ <h3>Оттенок</h3><div class="wheel">${wheelSvg(m.h,p)}<p class="note" style="max-width:300px">Один сектор или два соседних. Повторное нажатие снимает выбор. Можно оставить пустым.</p></div>
+ <h3>Насыщенность</h3>${optRow(p,'s',SN,m.s)}</div>`}).join('');
+ document.querySelectorAll('#marks .opts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=it.marks[g.dataset.p],k=g.dataset.k,v=+b.dataset.v;m[k]=m[k]===v?null:v;save();showMarks()}));
+ document.querySelectorAll('#marks path').forEach(pth=>pth.onclick=()=>{const m=it.marks[pth.dataset.p],h=+pth.dataset.h;
+  if(m.h.includes(h))m.h=m.h.filter(x=>x!==h);else if(m.h.length===1&&cdist(m.h[0],h)===1)m.h.push(h);else m.h=[h];save();showMarks()})}
+$('noneBtn').onclick=()=>{const it=cur();it.none=true;it.marks={bg:emptyM(),sp:emptyM()};save();showMarks()};
+$('lockBtn').onclick=()=>{const it=cur();it.locked=true;it.opts=makeOpts(it.t);it.ord=shuffle([0,1,2,3]);save();stage(4)};
+function variant(c,kind){let h=c.h,l=c.l,s=c.s;
+ if(kind==='l'){l=l===0?2:l===2?0:(rint(2)?0:2)}
+ if(kind==='h'){h=(h+3+rint(7))%12}
+ if(kind==='s'){s=s===1?(rint(2)?0:2):(s===0?2:0)}
+ return mk(h,l,s)}
+function makeOpts(t){const res=[JSON.parse(JSON.stringify(t))];const kinds=['l','h','s'];
+ for(const k of kinds){const o=JSON.parse(JSON.stringify(t));const p=st.lvl==='s'?(rint(2)?'bg':'sp'):'sp';o[p]=variant(t[p],k);if(st.lvl==='s'&&rint(3)===0){const q=p==='bg'?'sp':'bg';o[q]=variant(t[q],kinds[rint(3)])}res.push(o)}
+ return res}
+function sceneSvg(o){if(st.lvl==='s')return `<svg viewBox="0 0 400 250"><rect width="400" height="250" fill="${hsl(o.bg)}"/><ellipse cx="${o.x*4}" cy="${o.y*2.5}" rx="62" ry="46" fill="${hsl(o.sp)}"/></svg>`;
+ return `<svg viewBox="0 0 400 250"><rect width="400" height="250" fill="${hsl(o.sp)}"/></svg>`}
+function markTxt(m){const a=[];if(m.l!==null)a.push(LN[m.l]);if(m.w!==null)a.push(WN[m.w]);if(m.h.length)a.push('оттенок: '+m.h.map(h=>`<span class="chip" style="background:hsl(${h*30},68%,52%)"></span>`).join(''));if(m.s!==null)a.push(SN[m.s]);return a.length?a.join(', '):'пусто'}
+function showChoice(){const it=cur();$('prog4').innerHTML=`Цель <b>${st.i+1}</b> из ${st.n} · номер ${it.code}`;
+ $('carry').innerHTML='<span class="l">Отметки закрыты</span>'+(it.none?'<p class="note">Ничего не пришло.</p>':parts().map(p=>`<p class="note">${pname(p)}: ${markTxt(it.marks[p])}</p>`).join(''));
+ $('sw').innerHTML=it.ord.map((k,j)=>`<button data-k="${k}" class="${it.pick===k&&!it.done?'pick':''}">${sceneSvg(it.opts[k])}<span class="n">Вариант ${j+1}</span></button>`).join('');
+ const done=!!it.done;$('sw').classList.toggle('lock',done);$('okBtn').style.display=done?'none':'inline-block';$('after').style.display=done?'block':'none';$('pickHint').style.display=done?'none':'block';$('h4t').textContent=done?'Цель открыта':'Выберите вариант';
+ if(done){$('sw').querySelector('[data-k="0"]').classList.add('target');if(it.pick!==0)$('sw').querySelector(`[data-k="${it.pick}"]`).classList.add('pick');reveal(it)}
+ else{$('okBtn').disabled=it.pick===null;$('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.k;save();showChoice()})}}
+$('okBtn').onclick=()=>{const it=cur();if(it.pick===null)return;it.done=true;score(it);save();showChoice()};
+function scorePart(m,c){const r={};if(m.l!==null)r.l=m.l===c.l?1:0;if(m.w!==null){r.w=m.w===warmOf(c.h)?1:0;r.wch=WFREQ[m.w]}
+ if(m.h.length){r.hd=Math.min(...m.h.map(h=>cdist(h,c.h)));r.hk=m.h.length;r.hex=r.hd===0?1:0;r.hclose=r.hd<=1?1:0}
+ if(m.s!==null)r.s=m.s===c.s?1:0;return r}
+function score(it){it.hit=it.pick===0;it.sc={};const log=getJ(LKEY);
+ if(!it.none)parts().forEach(p=>{it.sc[p]=scorePart(it.marks[p],it.t[p]);log.push(Object.assign({ts:Date.now(),lvl:st.lvl,p},it.sc[p]))});putJ(LKEY,log)}
+function hueChance(k){let ex=0,cl=0,md=0;for(let t=0;t<12;t++){const d=k===1?cdist(0,t):Math.min(cdist(0,t),cdist(1,t));if(d===0)ex++;if(d<=1)cl++;md+=d}return{ex:ex/12,cl:cl/12,md:md/12}}
+function reveal(it){const t=it.t;
+ $('itemRes').innerHTML=`<div class="big">${it.hit?'Попадание':'Промах'}</div><div class="note">Выбор и отметки закрыты.</div>`;
+ if(it.none){$('check').innerHTML='';return}
+ $('check').innerHTML='<h3>Сверка по свойствам</h3>'+parts().map(p=>{const c=t[p],m=it.marks[p],r=it.sc[p];const rows=[];
+  const y=(ok)=>ok?'<span class="y">✓</span>':'<span class="x">✗</span>';
+  if(m.l!==null)rows.push(`<tr><td>Светлота</td><td>${LN[m.l]}</td><td>${LN[c.l]}</td><td>${y(r.l)}</td><td>1/3</td></tr>`);
+  if(m.w!==null)rows.push(`<tr><td>Тепло</td><td>${WN[m.w]}</td><td>${WN[warmOf(c.h)]}</td><td>${y(r.w)}</td><td>${pct(r.wch)}</td></tr>`);
+  if(m.h.length){const hc=hueChance(m.h.length);rows.push(`<tr><td>Оттенок</td><td>${m.h.map(h=>`<span class="chip" style="background:hsl(${h*30},68%,52%)"></span>`).join('')}</td><td><span class="chip" style="background:hsl(${c.h*30},68%,52%)"></span></td><td>${r.hd===0?'<span class="y">точно</span>':'шагов: '+r.hd}</td><td>наугад ${f1(hc.md)}</td></tr>`)}
+  if(m.s!==null)rows.push(`<tr><td>Насыщенность</td><td>${SN[m.s]}</td><td>${SN[c.s]}</td><td>${y(r.s)}</td><td>1/3</td></tr>`);
+  return `<p class="note"><span class="chip" style="background:${hsl(c)};width:40px"></span>${pname(p)}</p>`+(rows.length?`<table><tr><th>Свойство</th><th>Отмечено</th><th>Цель</th><th>Итог</th><th>Случай</th></tr>${rows.join('')}</table>`:'<p class="note">Свойства не отмечены.</p>')}).join('')+
+  '<p class="note">Если ошибка оттенка на противоположной стороне круга (5–6 шагов), проверьте, не было ли послеобраза от яркого света.</p>'}
+$('nextBtn').onclick=()=>{st.pauseUntil=Date.now()+15000;if(st.i+1<st.n){st.i++;save();stage(2)}else{finish();stage(5)}};
+function agg(recs){const a={l:[0,0,0],w:[0,0,0],s:[0,0,0],hx:[0,0,0],hc:[0,0,0],hd:[0,0],hsm:0,hmd:0,hbg:0};
+ recs.forEach(r=>{if(r.l!==undefined){a.l[0]+=r.l;a.l[1]++;a.l[2]+=1/3}if(r.w!==undefined){a.w[0]+=r.w;a.w[1]++;a.w[2]+=r.wch}if(r.s!==undefined){a.s[0]+=r.s;a.s[1]++;a.s[2]+=1/3}
+  if(r.hd!==undefined){const hc=hueChance(r.hk);a.hx[0]+=r.hex;a.hx[1]++;a.hx[2]+=hc.ex;a.hc[0]+=r.hclose;a.hc[1]++;a.hc[2]+=hc.cl;a.hd[0]+=r.hd;a.hd[1]+=hc.md;if(r.hd===1)a.hsm++;else if(r.hd<=3&&r.hd>0)a.hmd++;else if(r.hd>=4)a.hbg++}});return a}
+function row(lab,x){if(!x[1])return `<tr><td>${lab}</td><td colspan="3" class="note">нет отметок</td></tr>`;const p=x[2]/x[1];return `<tr><td>${lab}</td><td>${x[0]} из ${x[1]} (${pct(x[0]/x[1])})</td><td>${pct(p)}</td><td>${verdict(x[0],x[1],p)}</td></tr>`}
+function table(a){const n=a.hx[1];return `<table><tr><th>Свойство</th><th>Совпало</th><th>Случай</th><th>Вывод</th></tr>${row('Светлота',a.l)}${row('Тепло',a.w)}${row('Оттенок точно',a.hx)}${row('Оттенок рядом (0–1 шаг)',a.hc)}${row('Насыщенность',a.s)}</table>`+
+ (n?`<p class="note">Среднее расстояние оттенка ${f1(a.hd[0]/n)} шага при случайных ${f1(a.hd[1]/n)}. Ошибки оттенка: малые (1 шаг) ${a.hsm}, средние (2–3) ${a.hmd}, большие (4–6) ${a.hbg}.</p>`:'')}
+function recsOf(items){const r=[];items.forEach(it=>{if(it.sc)Object.values(it.sc).forEach(x=>r.push(x))});return r}
+function finish(){if(st.saved)return;const a=agg(recsOf(st.items));const hits=st.items.filter(x=>x.hit).length;const h=getJ(HKEY);h.push({t:st.t0,lvl:st.lvl,n:st.n,hits,l:a.l,w:a.w});putJ(HKEY,h);st.saved=true;save()}
+function advice(a){const lok=a.l[1]>=8&&binomTail(a.l[0],a.l[1],a.l[2]/a.l[1])<.2,wok=a.w[1]>=8&&binomTail(a.w[0],a.w[1],a.w[2]/a.w[1])<.2;
+ if(st.lvl==='p'&&lok&&wok)return '<div class="box"><span class="l">Совет</span><p class="note">Светлота и тепло у вас выше случая. Можно переходить на уровень «Сцена».</p></div>';
+ if(a.hx[1]>=8&&a.hc[0]/a.hc[1]>a.hc[2]/a.hc[1]&&a.hx[0]/a.hx[1]<=a.hx[2]/a.hx[1]*1.2)return '<div class="box"><span class="l">Совет</span><p class="note">Оттенок приходит размыто: ошибки чаще соседние. Отмечайте два соседних сектора.</p></div>';return ''}
+function summary(){const n=st.items.length,hits=st.items.filter(x=>x.hit).length,a=agg(recsOf(st.items));
+ $('sum').innerHTML=`<div class="res"><div class="big">${hits} из ${n} попаданий</div><div class="tag">${verdict(hits,n,.25)}</div><div class="note">Случайно ожидается ${String(n/4).replace('.',',')}. Уровень: ${st.lvl==='p'?'пятно':'сцена'}. Пустых сессий: ${st.items.filter(x=>x.none).length}. Начало ${st.t0}.</div></div>
+ <h3>Свойства в этой серии</h3>${table(a)}${advice(agg(getJ(LKEY)))}<p class="note">Одна серия почти ничего не говорит. Надёжный вывод о свойстве дают тридцать-сорок отметок, об оттенке пятьдесят и больше.</p>`+histHtml()}
+function histHtml(){const h=getJ(HKEY),lg=getJ(LKEY);if(!h.length&&!lg.length)return '';let th=0,tn=0;h.forEach(x=>{th+=x.hits;tn+=x.n});
+ const bars=h.slice(-20).map(x=>{const r=x.hits/x.n;return `<div class="${r>.25?'hi':''}" style="height:${Math.max(3,r*100)}%"><span>${x.hits}/${x.n}</span></div>`}).join('');
+ return `<h3>Профиль за всё время</h3>${h.length?`<div class="bars">${bars}</div><p class="note">Столбик одна серия, оранжевые выше случайных 25 %. Попаданий выбором ${th} из ${tn}: <b>${verdict(th,tn,.25)}</b>.</p>`:''}${table(agg(lg))}
+ <button class="btn ghost" id="clrBtn" onclick="clr(this)">Очистить историю и профиль</button>`}
+let cc=0;function clr(b){cc++;if(cc<2){b.textContent='Нажмите ещё раз, чтобы стереть всё';return}cc=0;putJ(HKEY,[]);putJ(LKEY,[]);$('histBox').innerHTML=histHtml()}
+$('againBtn').onclick=()=>{st.items=[];st.i=0;st.saved=false;stage(1)};
+load();document.querySelectorAll('#lvl button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.lvl));document.querySelectorAll('#len button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.n));
+if(st.stage>2&&!st.items[st.i])st.stage=1;stage(st.stage||1);
+</script>
+</body>
+</html>
