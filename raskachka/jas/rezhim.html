@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Тренажёр 5 «Предмет или символ». Модуль «Ясновидение». Occulteria</title>
+<style>
+:root{--light:#F3EDE5;--dark:#161616;--acc:#DF481A;--mid:#8a8378;--line:#d9d0c4;--paper:#fff9f1;--ok:#2f6b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--light);color:var(--dark);font-family:"Times New Roman",Times,"Liberation Serif",serif;font-size:18px;line-height:1.45}
+body{-webkit-tap-highlight-color:transparent}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid)}
+h1{font-weight:normal;font-size:40px;line-height:1.05;margin:10px 0 8px}
+h1 span{color:var(--acc)}
+h2{font-weight:normal;font-size:28px;margin:4px 0 10px}
+h3{font-weight:normal;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:18px 0 6px}
+p{margin:0 0 10px}
+.lead{font-size:19px;max-width:680px}
+.note{font-size:15px;color:#4a463f}
+ol.how{margin:6px 0 12px 22px;font-size:17px}ol.how li{margin:4px 0}
+.steps{display:flex;border-top:1px solid var(--dark);border-bottom:1px solid var(--dark);margin:20px 0 22px}
+.steps div{flex:1;padding:9px 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);border-right:1px solid var(--line)}
+.steps div:last-child{border-right:none}
+.steps div b{display:block;font-weight:normal;font-size:20px;letter-spacing:0;color:var(--line)}
+.steps div.on{background:var(--dark);color:var(--light)}.steps div.on b{color:var(--acc)}
+.steps div.done b{color:var(--dark)}
+.stage{display:none}.stage.on{display:block}
+.btn{display:inline-block;background:var(--dark);color:var(--light);border:none;padding:13px 22px;font:inherit;font-size:16px;letter-spacing:.06em;cursor:pointer;margin:6px 8px 6px 0}
+.btn:disabled{opacity:.3;cursor:default}
+.btn.ghost{background:none;color:var(--dark);border:1px solid var(--dark)}
+.btn.acc{background:var(--acc)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 12px}
+.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts button{background:#fff;border:1px solid var(--dark);font:inherit;font-size:15px;padding:10px 5px;cursor:pointer;color:var(--dark);line-height:1.2}
+.opts button small{display:block;font-size:12px;color:var(--mid)}
+.opts button.on{background:var(--dark);color:var(--light)}.opts button.on small{color:#cfc6bb}
+.opts button.hit{background:#dfe9dc;border-color:var(--ok)}.opts button.miss{background:#f3dcd2;border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 10px}
+.chips button{background:#fff;border:1px solid var(--dark);font:inherit;font-size:15px;padding:7px 10px;cursor:pointer;color:var(--dark)}
+.chips button.on{background:var(--dark);color:var(--light)}
+.chips button:disabled{opacity:.35}
+.box{border:1px solid var(--dark);background:var(--paper);padding:14px 16px;margin:12px 0}
+.box .l{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:6px}
+.img{border-left:3px solid var(--dark);padding:4px 0 4px 14px;margin:14px 0}
+.img .hd{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin-bottom:4px}
+.code{font-size:40px;letter-spacing:.12em;line-height:1.1}
+.prog{font-size:15px;letter-spacing:.14em;color:var(--mid);text-transform:uppercase}
+.prog b{color:var(--acc);font-weight:normal}
+.locked{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:4px 0 10px}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sw button{position:relative;border:1px solid var(--dark);background:#fff;padding:0;cursor:pointer;text-align:left;font:inherit}
+.sw button .c{display:block;line-height:0}.sw button .c svg{width:100%;height:auto;display:block}
+.sw button .n{display:block;padding:6px 10px;font-size:15px}
+.sw button.pick{outline:4px solid var(--dark);outline-offset:2px}
+.sw.lock button{cursor:default}
+.sw button.target{outline:5px solid var(--acc);outline-offset:3px}
+.sw button.target .n:after{content:" · цель";color:var(--acc)}
+.res{border-left:3px solid var(--acc);padding:6px 0 6px 16px;margin:16px 0}
+.res .big{font-size:30px;line-height:1.1}
+.tag{display:inline-block;border:1px solid var(--dark);padding:5px 10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+td,th{border-top:1px solid var(--line);padding:7px 5px;text-align:left;font-weight:normal;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.y{color:var(--ok)}.x{color:var(--acc)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;border-bottom:1px solid var(--dark);margin:18px 0 4px}
+.bars div{flex:1;max-width:34px;background:var(--dark);position:relative}
+.bars div.hi{background:var(--acc)}
+.bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px;color:var(--mid)}
+.tabs{display:flex;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.foot{font-size:13px;color:var(--mid);margin-top:30px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:600px){h1{font-size:31px}.wrap{padding:20px 14px 50px}.steps div{font-size:9px;letter-spacing:.06em;padding:7px 2px}.opts{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:1fr 1fr 1fr}.code{font-size:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Occulteria · Раскачка восприятия · Модуль «Ясновидение» · Тренажёр 5</div>
+<h1>Предмет <span>или символ</span></h1>
+<p class="lead">Тренажёр загадывает сцену: место и свет. Вы проводите сессию с закрытыми глазами, а потом по памяти отмечаете каждый образ: откуда он пришёл и в каком режиме. Символ переводите в свойства до того, как увидите варианты. Перевод закрывается, и только потом вы выбираете из четырёх сцен. После открытия цели тренажёр сверяет свойства и ведёт ваш личный словарь символов.</p>
+
+<div class="steps"><div data-s="1"><b>1</b>Настройка</div><div data-s="2"><b>2</b>Сессия</div><div data-s="3"><b>3</b>Образы</div><div data-s="4"><b>4</b>Выбор</div><div data-s="5"><b>5</b>Итог</div></div>
+
+<!-- 1 -->
+<div class="stage" id="s1">
+<h2>Настройка</h2>
+<h3>Что проходить</h3>
+<div class="opts two" id="mode">
+<button data-v="s" class="on">Обычная серия<small>5, 10 или 20 целей</small></button>
+<button data-v="b">Сессия блока I<small>12 целей, весь порядок, сводка блока</small></button>
+</div>
+<div id="lenBox">
+<h3>Длина серии</h3>
+<div class="opts three" id="len"><button data-v="5">5 целей</button><button data-v="10" class="on">10 целей</button><button data-v="20">20 целей</button></div>
+</div>
+<div id="blockNote" class="box" style="display:none"><span class="l">Сессия блока I</span>
+<p class="note">Двенадцать целей подряд по полному порядку первого блока: опора и экран (урок 2), приём без поиска и без ожидания яркой картинки (урок 4), метка источника (урок 3), метка режима и перевод символа до открытия (урок 5), выбор и сверка, вывод по серии (урок 1). В конце сводка: попадания, точность предметных свойств и переводов против случая, доля подмен. Её полезно проходить раз в неделю.</p></div>
+<h3>Как проходить</h3>
+<ol class="how">
+<li>Перед серией пройдите Аудио 5 «Два режима экрана» или короткий вход: внимание к основанию позвоночника, Муладхаре, расслабленные лоб и макушка, Сахасрара, спокойное межбровье, Аджна, ровный фон экрана.</li>
+<li>Нажмите «Загадать цель». Место и свет выбираются случайно в эту секунду и сразу закрываются.</li>
+<li>Закройте глаза и до конца сессии их не открывайте. Скажите про себя «Пусть придёт» и ждите до двух минут. Ничего не записывайте, запоминайте до трёх первых образов и ставьте им про себя две метки: источник и режим.</li>
+<li>Откройте глаза и отметьте образы в тренажёре. Предметный образ сразу даёт свойства. Символ выбираете из списка и переводите в 2–3 свойства цели. Толковать в сессии не нужно, перевод делается здесь, после неё.</li>
+<li>Нажмите «Закрыть перевод». После этого изменить ничего нельзя. Только теперь откроются четыре варианта.</li>
+</ol>
+<p class="note">Образы с меткой «узнал» и «своё» в выбор не идут, но тренажёр всё равно сверит их свойства с целью: так через месяц видно, чем пришедшее отличается от своего. Если ничего не пришло, выбирайте наугад: пустая сессия тоже честный результат.</p>
+<button class="btn" id="startBtn">Начать</button>
+<div class="tabs"><button class="btn ghost" id="dictBtn">Личный словарь символов</button></div>
+<div id="histBox"></div>
+<div id="dictBox"></div>
+</div>
+
+<!-- 2 -->
+<div class="stage" id="s2">
+<div class="prog" id="prog"></div>
+<div id="pre">
+<h2>Цель ещё не загадана</h2>
+<p>Войдите в состояние. Когда будете готовы, нажмите кнопку: цель выберется случайно и закроется.</p>
+<button class="btn" id="drawBtn">Загадать цель</button>
+</div>
+<div id="post" style="display:none">
+<div class="locked">Цель загадана и закрыта</div>
+<div class="box"><span class="l">Номер цели</span><div class="code" id="code"></div><p class="note" style="margin-top:6px">Посмотрите на номер, закройте глаза и скажите про себя: «Пусть придёт». Какое это место и какой там свет?</p></div>
+<p class="note">Глаза закрыты до конца сессии. До трёх образов, у каждого две метки про себя: источник и режим.</p>
+<button class="btn" id="endBtn">Сессия закончена</button>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="stage" id="s3">
+<div class="prog" id="prog3"></div>
+<h2>Образы сессии</h2>
+<p class="note">Отметьте каждый образ так, как он пришёл. Сначала источник и режим, потом свойства. Вариантов вы ещё не видели.</p>
+<div id="imgs"></div>
+<button class="btn ghost" id="addBtn">Добавить образ</button>
+<button class="btn ghost" id="emptyBtn">Ничего не пришло</button>
+<div id="conv"></div>
+<div id="lockErr" class="note x"></div>
+<button class="btn acc" id="lockBtn">Закрыть перевод и показать варианты</button>
+</div>
+
+<!-- 4 -->
+<div class="stage" id="s4">
+<div class="prog" id="prog4"></div>
+<h2 id="h4t">Выберите сцену</h2>
+<div class="box" id="carry"></div>
+<p class="note" id="pickHint">Выберите один вариант, который больше всего совпадает со свойствами, отмеченными «пришло». Символ в выборе не участвует, участвует только его перевод.</p>
+<div class="sw" id="sw"></div>
+<button class="btn" id="okBtn" disabled>Подтвердить выбор</button>
+<div id="after" style="display:none">
+<div class="res" id="itemRes"></div>
+<div id="check"></div>
+<button class="btn" id="nextBtn">Следующая цель</button>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="stage" id="s5">
+<h2 id="h5t">Итог серии</h2>
+<div id="sum"></div>
+<button class="btn" id="againBtn">В начало</button>
+</div>
+
+<div class="foot">Случайность берётся из криптографического генератора браузера. История, переводы и словарь символов хранятся только в этом браузере на этом устройстве. Модуль «Ясновидение», урок 5 «Предметное и символическое ясновидение».</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='occulteria_jas05_pos',HKEY='occulteria_jas05_hist',DKEY='occulteria_jas05_dict';
+const PROPS=['светло','темно','тепло','холодно','резко','мягко','низкий свет','свет сверху','рассеянно','огоньки','простор','тесно','вода','строения','деревья','холмы и горы'];
+const SYMS=['старик','старуха','ребёнок','женщина','мужчина','толпа','животное','собака','кошка','птица','конь','рыба','змея','дом','дверь','окно','дорога','мост','лестница','вода','огонь','свеча','дерево','цветок','камень','часы','чашка','книга','ключ','лодка','другое'];
+const LIGHTS=[
+ {n:'полдень',p:['светло','свет сверху'],sky:['#7FB6E6','#CFE6F5'],amb:1.05,tint:null,tk:0,con:1.0,fog:0,sun:[330,38,16,'#FFF7DC'],sh:[22,6,.32]},
+ {n:'закат',p:['тепло','низкий свет'],sky:['#3E3A78','#F29A4C'],amb:.78,tint:[255,140,60],tk:.32,con:1.0,fog:0,sun:[52,176,22,'#FFB04A'],sh:[150,10,.42]},
+ {n:'сумерки',p:['темно','холодно','мягко'],sky:['#16224A','#55689A'],amb:.42,tint:[60,80,150],tk:.5,con:.9,fog:0,sun:null,sh:null},
+ {n:'ночь с огнями',p:['темно','огоньки'],sky:['#04060D','#121A2E'],amb:.16,tint:[40,50,90],tk:.3,con:1.0,fog:0,sun:null,sh:null,night:true},
+ {n:'туман',p:['рассеянно','мягко','холодно'],sky:['#D6D9DA','#E4E5E3'],amb:1.0,tint:null,tk:0,con:.8,fog:.64,sun:null,sh:null},
+ {n:'резкое солнце',p:['светло','резко','свет сверху'],sky:['#3F86D2','#8FC0EE'],amb:1.12,tint:null,tk:0,con:1.6,fog:0,sun:[320,26,15,'#FFFFFF'],sh:[36,8,.78]}];
+const BASES=[
+ {n:'дом у холма',p:['строения','деревья','холмы и горы'],el:[['hill',[[0,170],[90,120],[210,150],[330,110],[400,140],[400,250],[0,250]],[84,128,70]],['ground',175,[96,150,74]],['house',150,180,70,50,[214,196,170],[150,60,50]],['tree',290,185,26,48,[50,110,50]]]},
+ {n:'озеро и горы',p:['вода','простор','холмы и горы','деревья'],el:[['hill',[[0,160],[70,80],[140,140],[220,60],[300,130],[400,90],[400,250],[0,250]],[110,118,130]],['ground',190,[90,140,80]],['lake',200,205,150,22,[70,120,170]],['tree',60,195,18,36,[46,100,52]],['tree',340,198,20,40,[46,100,52]]]},
+ {n:'улица с фонарём',p:['строения','тесно'],el:[['ground',185,[150,146,140]],['house',40,190,110,90,[190,160,130],[120,70,60]],['house',250,190,120,100,[170,170,180],[90,90,110]],['lamp',200,190]]},
+ {n:'поле с деревом',p:['простор','деревья'],el:[['hill',[[0,175],[130,150],[270,165],[400,145],[400,250],[0,250]],[160,170,80]],['ground',185,[180,170,90]],['tree',210,190,46,80,[60,110,50]],['fence',190]]}];
+function sceneProps(b,l){const s=new Set([...BASES[b].p,...LIGHTS[l].p]);if(b===2&&l===3)s.add('огоньки');return [...s]}
+const ALL=[];BASES.forEach((_,b)=>LIGHTS.forEach((_,l)=>ALL.push([b,l])));
+const PFREQ={};PROPS.forEach(p=>PFREQ[p]=ALL.filter(([b,l])=>sceneProps(b,l).includes(p)).length/ALL.length);
+function chanceOf(props){if(!props.length)return 0;return props.reduce((s,p)=>s+PFREQ[p],0)/props.length}
+function clamp(v){return Math.max(0,Math.min(255,Math.round(v)))}
+function col(c,L){let r=c.map(v=>v*L.amb);if(L.tint)r=r.map((v,i)=>v*(1-L.tk)+L.tint[i]*L.tk*L.amb*1.2);r=r.map(v=>(v-110)*L.con+110);if(L.fog)r=r.map(v=>v*(1-L.fog)+223*L.fog);return `rgb(${r.map(clamp).join(',')})`}
+function scene(bi,li){const B=BASES[bi],L=LIGHTS[li];const id='g'+Math.random().toString(36).slice(2,8);let s=`<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${L.sky[0]}"/><stop offset="1" stop-color="${L.sky[1]}"/></linearGradient></defs><rect width="400" height="250" fill="url(#${id})"/>`;
+ if(L.night){for(let i=0;i<40;i++){const x=(i*97)%400,y=(i*53)%120;s+=`<circle cx="${x}" cy="${y}" r="${i%5?0.8:1.4}" fill="#E8E8FF" opacity=".8"/>`}}
+ if(L.sun)s+=`<circle cx="${L.sun[0]}" cy="${L.sun[1]}" r="${L.sun[2]}" fill="${L.sun[3]}" opacity="${L.fog?0:1}"/>`;
+ const shadows=[];let fg='';
+ B.el.forEach(e=>{const t=e[0];
+  if(t==='hill')s+=`<polygon points="${e[1].map(p=>p.join(',')).join(' ')}" fill="${col(e[2],L)}"/>`;
+  else if(t==='ground')s+=`<rect x="0" y="${e[1]}" width="400" height="${250-e[1]}" fill="${col(e[2],L)}"/>`;
+  else if(t==='lake')s+=`<ellipse cx="${e[1]}" cy="${e[2]}" rx="${e[3]}" ry="${e[4]}" fill="${col(e[5],L)}"/>`;
+  else if(t==='house'){const[x,yb,w,h,wc,rc]=e.slice(1);if(L.sh)shadows.push([x,yb,w,h]);const lit=L.night;
+   fg+=`<rect x="${x}" y="${yb-h}" width="${w}" height="${h}" fill="${col(wc,L)}"/><polygon points="${x-6},${yb-h} ${x+w/2},${yb-h-h*.55} ${x+w+6},${yb-h}" fill="${col(rc,L)}"/>`;
+   [[x+w*.2,yb-h*.7],[x+w*.6,yb-h*.7],[x+w*.2,yb-h*.35]].forEach(([wx,wy])=>fg+=`<rect x="${wx}" y="${wy}" width="${w*.18}" height="${h*.2}" fill="${lit?'#FFD27A':col([60,70,90],L)}"/>`)}
+  else if(t==='tree'){const[x,yb,r,h,c]=e.slice(1);if(L.sh)shadows.push([x-r*.6,yb,r*1.2,h]);
+   fg+=`<rect x="${x-3}" y="${yb-h*.45}" width="6" height="${h*.45}" fill="${col([90,64,40],L)}"/><circle cx="${x}" cy="${yb-h*.6}" r="${r}" fill="${col(c,L)}"/>`}
+  else if(t==='lamp'){const[x,yb]=e.slice(1);fg+=`<rect x="${x-2}" y="${yb-95}" width="4" height="95" fill="${col([50,50,55],L)}"/><rect x="${x-9}" y="${yb-105}" width="18" height="12" fill="${L.night?'#FFE29A':col([70,70,75],L)}"/>`;
+   if(L.night)fg+=`<ellipse cx="${x}" cy="${yb+8}" rx="60" ry="12" fill="#FFD27A" opacity=".35"/><circle cx="${x}" cy="${yb-99}" r="22" fill="#FFE29A" opacity=".25"/>`;if(L.sh)shadows.push([x-2,yb,4,95])}
+  else if(t==='fence'){const yb=e[1];for(let i=0;i<14;i++)fg+=`<rect x="${10+i*28}" y="${yb+12}" width="5" height="26" fill="${col([120,96,70],L)}"/>`;fg+=`<rect x="0" y="${yb+18}" width="400" height="4" fill="${col([120,96,70],L)}"/>`}});
+ if(L.sh){const[dx,dy,op]=L.sh;shadows.forEach(([x,yb,w,h])=>{const k=Math.min(1,h/60);s+=`<polygon points="${x},${yb} ${x+w},${yb} ${x+w+dx*k},${yb+dy*k+4} ${x+dx*k},${yb+dy*k+4}" fill="#000" opacity="${op}"/>`})}
+ s+=fg;if(L.fog)s+=`<rect width="400" height="250" fill="#E2E3E2" opacity="${L.fog*.35}"/>`;return s+'</svg>'}
+function rint(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function binomTail(k,n,p){if(n>400){const m=n*p,sd=Math.sqrt(n*p*(1-p))||1,z=(k-.5-m)/sd;const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),q=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?q:1-q}let s=0;for(let i=k;i<=n;i++){let c=1;for(let j=0;j<i;j++)c=c*(n-j)/(j+1);s+=c*Math.pow(p,i)*Math.pow(1-p,n-i)}return s}
+function verdict(h,n,p){if(!n)return 'нет данных';const pv=binomTail(h,n,p);if(pv<.05)return 'заметно выше случая';if(pv<.2)return 'немного выше случая';if(h<n*p-Math.sqrt(n*p*(1-p)))return 'ниже случая';return 'на уровне случая'}
+function pct(x){return Math.round(x*100)+'\u00a0%'}
+function part(){const h=new Date().getHours();return h<6?'ночь':h<12?'утро':h<18?'день':'вечер'}
+const SRC={come:'пришло',know:'узнал',own:'своё',dk:'не знаю'},MOD={obj:'предмет',sym:'символ',mix:'смешанный',dk:'не знаю'};
+
+let st={stage:1,mode:'s',n:10,items:[],i:0};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s)st=JSON.parse(s)}catch(e){}}
+function getJ(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+function putJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function steps(n){document.querySelectorAll('.steps div').forEach(d=>{const s=+d.dataset.s;d.classList.toggle('on',s===n);d.classList.toggle('done',s<n)})}
+function stage(n){st.stage=n;save();document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('on',s.id==='s'+n));steps(n);window.scrollTo(0,0);
+ if(n===1)drawHist();if(n===2)showItem();if(n===3)showImgs();if(n===4)showChoice();if(n===5)summary()}
+function sel(id,f){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');f(b.dataset.v)})}
+sel('mode',v=>{st.mode=v;modeUI()});sel('len',v=>st.n=+v);
+function modeUI(){$('lenBox').style.display=st.mode==='b'?'none':'block';$('blockNote').style.display=st.mode==='b'?'block':'none'}
+$('startBtn').onclick=()=>{st.items=[];st.i=0;st.N=st.mode==='b'?12:st.n;st.t0=new Date().toLocaleString('ru-RU');st.saved=false;stage(2)};
+function cur(){return st.items[st.i]}
+function showItem(){$('prog').innerHTML=`${st.mode==='b'?'Сессия блока · ':''}Цель <b>${st.i+1}</b> из ${st.N}`;const it=cur();
+ $('pre').style.display=it?'none':'block';$('post').style.display=it?'block':'none';if(it)$('code').textContent=it.code}
+$('drawBtn').onclick=()=>{
+ const t=ALL[rint(ALL.length)];const tp=sceneProps(...t).join('|');
+ const pool=shuffle(ALL.filter(x=>!(x[0]===t[0]&&x[1]===t[1])&&sceneProps(...x).join('|')!==tp));const opt=[t];
+ for(const x of pool){if(opt.length>=4)break;if(!opt.some(o=>sceneProps(...o).join('|')===sceneProps(...x).join('|')))opt.push(x)}
+ shuffle(opt);st.items[st.i]={code:String(1000+rint(9000)),opt,t:opt.findIndex(o=>o===t),imgs:[],empty:false,locked:false,pick:null,hour:part(),ts:Date.now()};save();showItem()};
+$('endBtn').onclick=()=>stage(3);
+function newImg(){return{src:null,mod:null,sym:null,props:[],tr:[]}}
+function chipRow(list,chosen,max,cb,dis){return `<div class="chips">${list.map(p=>`<button data-p="${p}" class="${chosen.includes(p)?'on':''}" ${dis?'disabled':''}>${p}</button>`).join('')}</div>`}
+function showImgs(){const it=cur();$('prog3').innerHTML=`Цель <b>${st.i+1}</b> из ${st.N} · номер ${it.code}`;
+ if(!it.imgs.length&&!it.empty)it.imgs.push(newImg());
+ $('imgs').innerHTML=it.empty?'<div class="box"><span class="l">Пустая сессия</span><p class="note">Ничего не пришло. Выбор будет наугад, и это честный результат.</p><button class="btn ghost" id="unEmpty">Всё-таки был образ</button></div>':it.imgs.map((m,k)=>imgHtml(m,k)).join('');
+ if(it.empty)$('unEmpty').onclick=()=>{it.empty=false;save();showImgs()};
+ it.imgs.forEach((m,k)=>bindImg(m,k));
+ $('addBtn').style.display=(!it.empty&&it.imgs.length<3)?'inline-block':'none';$('emptyBtn').style.display=it.empty?'none':'inline-block';
+ conv();$('lockErr').textContent=''}
+function imgHtml(m,k){let h=`<div class="img" id="im${k}"><div class="hd">Образ ${k+1}${k?` · <a href="#" data-del="${k}" style="color:var(--acc)">убрать</a>`:''}</div>
+ <h3>Источник</h3><div class="opts" data-g="src">${Object.entries(SRC).map(([v,n])=>`<button data-v="${v}" class="${m.src===v?'on':''}">${n}</button>`).join('')}</div>
+ <h3>Режим</h3><div class="opts" data-g="mod">${Object.entries(MOD).map(([v,n])=>`<button data-v="${v}" class="${m.mod===v?'on':''}">${n}</button>`).join('')}</div>`;
+ if(m.mod==='obj'||m.mod==='mix'||m.mod==='dk')h+=`<h3>${m.mod==='mix'?'Предметный слой: что пришло прямо':'Свойства, которые пришли прямо'}</h3><p class="note">От одного до четырёх.</p><div data-g="props">${chipRow(PROPS,m.props)}</div>`;
+ if(m.mod==='sym'||m.mod==='mix')h+=`<h3>Символ</h3><div data-g="sym">${chipRow(m.sym?[m.sym]:SYMS,m.sym?[m.sym]:[])}</div>${m.sym?'<p class="note">Нажмите на символ ещё раз, чтобы выбрать другой.</p>':''}${m.sym?`<h3>Перевод в свойства цели</h3><p class="note">Два или три свойства. Сначала спросите себя: что в образе светлое или тёмное, тёплое или холодное, вверху или внизу, просторно или тесно. ${dictHint(m.sym)}</p><div data-g="tr">${chipRow(PROPS,m.tr)}</div>`:''}`;
+ if(m.src==='know'||m.src==='own')h+=`<p class="note x">Метка «${SRC[m.src]}»: этот образ в выбор не идёт, но после открытия цели его свойства тоже сверятся.</p>`;
+ return h+'</div>'}
+function dictHint(sym){const d=getJ(DKEY).filter(r=>r.sym===sym&&r.tr&&r.tr.length);if(!d.length)return '';const n=d.length,m=d.reduce((s,r)=>s+r.trHit/r.tr.length,0)/n;
+ return `Ваш словарь: «${sym}» приходил ${n} раз, перевод совпадал в среднем на ${pct(m)}${n<5?' (пробная пара)':''}.`}
+function bindImg(m,k){const el=$('im'+k);const it=cur();
+ el.querySelectorAll('[data-g="src"] button').forEach(b=>b.onclick=()=>{m.src=b.dataset.v;save();showImgs()});
+ el.querySelectorAll('[data-g="mod"] button').forEach(b=>b.onclick=()=>{m.mod=b.dataset.v;if(m.mod==='obj'){m.sym=null;m.tr=[]}if(m.mod==='sym')m.props=[];save();showImgs()});
+ el.querySelectorAll('[data-g="props"] button').forEach(b=>b.onclick=()=>{tog(m.props,b.dataset.p,4);save();showImgs()});
+ el.querySelectorAll('[data-g="sym"] button').forEach(b=>b.onclick=()=>{m.sym=m.sym===b.dataset.p?null:b.dataset.p;save();showImgs()});
+ el.querySelectorAll('[data-g="tr"] button').forEach(b=>b.onclick=()=>{tog(m.tr,b.dataset.p,3);save();showImgs()});
+ const d=el.querySelector('[data-del]');if(d)d.onclick=e=>{e.preventDefault();it.imgs.splice(k,1);save();showImgs()}}
+function tog(a,p,max){const i=a.indexOf(p);if(i>=0)a.splice(i,1);else if(a.length<max)a.push(p)}
+function carryProps(m){return [...m.props,...m.tr]}
+function counted(m){return m.src==='come'||m.src==='dk'}
+function convList(it){const c={};it.imgs.filter(counted).forEach(m=>new Set(carryProps(m)).forEach(p=>c[p]=(c[p]||0)+1));return Object.keys(c).filter(p=>c[p]>1)}
+function conv(){const it=cur();const l=convList(it);$('conv').innerHTML=l.length?`<div class="box"><span class="l">Сходящееся качество</span><p class="note">Свойства, которые несут сразу несколько пришедших образов: <b>${l.join(', ')}</b>. Как сон фараона, повторённый дважды: при выборе им стоит дать больший вес.</p></div>`:''}
+$('addBtn').onclick=()=>{const it=cur();if(it.imgs.length<3){it.imgs.push(newImg());save();showImgs()}};
+$('emptyBtn').onclick=()=>{const it=cur();it.empty=true;it.imgs=[];save();showImgs()};
+$('lockBtn').onclick=()=>{const it=cur();if(!it.empty){for(const [k,m] of it.imgs.entries()){
+  if(!m.src||!m.mod){$('lockErr').textContent=`У образа ${k+1} не отмечены источник или режим.`;return}
+  if((m.mod==='obj'||m.mod==='dk')&&!m.props.length){$('lockErr').textContent=`У образа ${k+1} не отмечено ни одного свойства.`;return}
+  if(m.mod==='mix'&&!m.props.length){$('lockErr').textContent=`У смешанного образа ${k+1} отметьте предметный слой.`;return}
+  if((m.mod==='sym'||m.mod==='mix')&&(!m.sym||m.tr.length<2)){$('lockErr').textContent=`Образ ${k+1}: выберите символ и переведите его в два-три свойства.`;return}}}
+ it.locked=true;it.conv=convList(it);save();stage(4)};
+function showChoice(){const it=cur();$('prog4').innerHTML=`Цель <b>${st.i+1}</b> из ${st.N} · номер ${it.code}`;
+ const carry=it.empty?[]:it.imgs.filter(counted);const all=[...new Set(carry.flatMap(carryProps))];
+ $('carry').innerHTML=`<span class="l">Перевод закрыт</span>`+(it.empty?'<p class="note">Пустая сессия.</p>':`<p class="note">К вариантам: <b>${all.length?all.join(', '):'нет свойств с меткой «пришло»'}</b>${it.conv&&it.conv.length?`. Сходятся: <b>${it.conv.join(', ')}</b>`:''}.</p>`+
+  it.imgs.filter(m=>!counted(m)).map(m=>`<p class="note">Не идёт в выбор (${SRC[m.src]}): ${m.sym?m.sym+' → ':''}${carryProps(m).join(', ')}</p>`).join(''));
+ $('sw').innerHTML=it.opt.map((o,k)=>`<button data-k="${k}" class="${it.pick===k&&!it.done?'pick':''}"><span class="c">${scene(...o)}</span><span class="n">${it.done?BASES[o[0]].n+', '+LIGHTS[o[1]].n:'Вариант '+(k+1)}</span></button>`).join('');
+ const done=!!it.done;$('sw').classList.toggle('lock',done);$('okBtn').style.display=done?'none':'inline-block';$('after').style.display=done?'block':'none';$('pickHint').style.display=done?'none':'block';
+ $('h4t').textContent=done?'Цель открыта':'Выберите сцену';
+ if(done){$('sw').querySelector(`[data-k="${it.t}"]`).classList.add('target');const pb=$('sw').querySelector(`[data-k="${it.pick}"]`);if(it.pick!==it.t)pb.classList.add('pick');reveal(it)}
+ else{$('okBtn').disabled=it.pick===null;$('sw').querySelectorAll('button').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.k;save();showChoice()})}}
+$('okBtn').onclick=()=>{const it=cur();if(it.pick===null)return;it.done=true;score(it);save();showChoice()};
+function score(it){const tp=sceneProps(...it.opt[it.t]);it.hit=it.pick===it.t;
+ const d=getJ(DKEY);
+ it.imgs.forEach(m=>{m.pHit=m.props.filter(p=>tp.includes(p)).length;m.trHit=m.tr.filter(p=>tp.includes(p)).length;m.pCh=chanceOf(m.props);m.trCh=chanceOf(m.tr);
+  d.push({ts:it.ts,hour:it.hour,src:m.src,mod:m.mod,sym:m.sym,props:m.props,tr:m.tr,pHit:m.pHit,trHit:m.trHit,pCh:m.pCh,trCh:m.trCh,hit:it.hit})});
+ putJ(DKEY,d)}
+function reveal(it){const o=it.opt[it.t],tp=sceneProps(...o);
+ $('itemRes').innerHTML=`<div class="big">${it.hit?'Попадание':'Промах'}</div><div class="note">Загадано: ${BASES[o[0]].n}, ${LIGHTS[o[1]].n}. Свойства цели: ${tp.join(', ')}. Выбор и перевод закрыты.</div>`;
+ if(it.empty){$('check').innerHTML='';return}
+ $('check').innerHTML='<h3>Сверка по образам</h3>'+it.imgs.map((m,k)=>{const line=(lab,arr,hit,ch)=>arr.length?`<tr><td>${lab}</td><td>${arr.map(p=>`<span class="${tp.includes(p)?'y':'x'}">${tp.includes(p)?'✓':'✗'} ${p}</span>`).join('<br>')}</td><td>${hit} из ${arr.length} (${pct(hit/arr.length)})</td><td>${pct(ch)}</td></tr>`:'';
+  return `<table><tr><th>Образ ${k+1}: ${SRC[m.src]}, ${MOD[m.mod]}${m.sym?', '+m.sym:''}</th><th>Свойства</th><th>Совпало</th><th>Случай</th></tr>${line('Прямо',m.props,m.pHit,m.pCh)}${line('Перевод',m.tr,m.trHit,m.trCh)}</table>`}).join('')+
+  '<p class="note">«Случай» показывает, сколько таких свойств в среднем совпало бы с наугад загаданной целью. Редкие свойства совпадают реже, зато каждое совпадение весит больше.</p>'}
+$('nextBtn').onclick=()=>{if(st.i+1<st.N){st.i++;save();stage(2)}else{finish();stage(5)}};
+function agg(items){const r={n:items.length,hits:items.filter(x=>x.hit).length,obj:[0,0,0],tr:[0,0,0],mixO:[0,0,0],mixT:[0,0,0],come:[0,0,0],other:[0,0,0],imgs:0,subst:0,syms:0,empty:items.filter(x=>x.empty).length};
+ const add=(a,h,n,c)=>{a[0]+=h;a[1]+=n;a[2]+=c*n};
+ items.forEach(it=>it.imgs.forEach(m=>{r.imgs++;if(m.src==='know'||m.src==='own')r.subst++;if(m.sym)r.syms++;
+  if(m.mod==='mix'){add(r.mixO,m.pHit,m.props.length,m.pCh);add(r.mixT,m.trHit,m.tr.length,m.trCh)}
+  else{if(m.props.length)add(r.obj,m.pHit,m.props.length,m.pCh);if(m.tr.length)add(r.tr,m.trHit,m.tr.length,m.trCh)}
+  const tgt=counted(m)?r.come:r.other;add(tgt,m.pHit+m.trHit,m.props.length+m.tr.length,(m.pCh*m.props.length+m.trCh*m.tr.length)/Math.max(1,m.props.length+m.tr.length))}));return r}
+function row(lab,a){if(!a[1])return `<tr><td>${lab}</td><td colspan="3" class="note">нет данных</td></tr>`;const p=a[2]/a[1];return `<tr><td>${lab}</td><td>${a[0]} из ${a[1]} (${pct(a[0]/a[1])})</td><td>${pct(p)}</td><td>${verdict(a[0],a[1],p)}</td></tr>`}
+function finish(){if(st.saved)return;const r=agg(st.items);const h=getJ(HKEY);h.push({t:st.t0,mode:st.mode,n:r.n,hits:r.hits,obj:r.obj,tr:r.tr,come:r.come,other:r.other,subst:r.subst,imgs:r.imgs});putJ(HKEY,h);st.saved=true;save()}
+function summary(){const r=agg(st.items);const B=st.mode==='b';$('h5t').textContent=B?'Сводка сессии блока I':'Итог серии';
+ let html=`<div class="res"><div class="big">${r.hits} из ${r.n} попаданий</div><div class="tag">${verdict(r.hits,r.n,.25)}</div><div class="note">Случайно ожидается ${String(r.n/4).replace('.',',')}. Пустых сессий: ${r.empty}. Начало ${st.t0}.</div></div>
+ <h3>Свойства против случая</h3><table><tr><th>Что сверялось</th><th>Совпало</th><th>Случай</th><th>Вывод</th></tr>${row('Предметные свойства',r.obj)}${row('Переводы символов',r.tr)}${row('Смешанные: предметный слой',r.mixO)}${row('Смешанные: перевод',r.mixT)}</table>
+ <h3>Пришедшее против своего</h3><table><tr><th>Метка</th><th>Совпало</th><th>Случай</th><th>Вывод</th></tr>${row('Пришло и не знаю',r.come)}${row('Узнал и своё',r.other)}</table>
+ <p class="note">Всего образов ${r.imgs}, из них символов ${r.syms}, подмен (узнал и своё) ${r.subst}${r.imgs?` (${pct(r.subst/r.imgs)})`:''}.</p>`;
+ if(B)html+=blockCrit(r);
+ html+=`<p class="note">Одна серия ничего не доказывает. Выводы о режимах делайте по нескольким сериям, по сводке ниже и по личному словарю.</p>`+histHtml();$('sum').innerHTML=html}
+function blockCrit(r){const sh=a=>a[1]?a[0]/a[1]:null,ch=a=>a[1]?a[2]/a[1]:null;const c=[];
+ const cm=sh(r.come),ot=sh(r.other);c.push(['Пришедшее совпадает чаще своего',cm===null||ot===null?'мало данных':cm>ot?'да':'пока нет']);
+ c.push(['Предметные свойства выше случая',r.obj[1]?(sh(r.obj)>ch(r.obj)?'да':'пока нет'):'мало данных']);
+ c.push(['Переводы символов не хуже случая',r.tr[1]?(sh(r.tr)>=ch(r.tr)?'да':'пока нет'):'символов не было']);
+ c.push(['Доля подмен меньше трети',r.imgs?(r.subst/r.imgs<1/3?'да':'пока нет'):'мало данных']);
+ return `<h3>Четыре признака усвоенного блока</h3><table>${c.map(x=>`<tr><td>${x[0]}</td><td class="${x[1]==='да'?'y':'x'}">${x[1]}</td></tr>`).join('')}</table><p class="note">Признаки из главы 18 урока 5. «Пока нет» значит одно: стоит пройти ещё несколько сессий в тренажёрах 3 и 5 перед вторым блоком.</p>`}
+function histHtml(){const h=getJ(HKEY);if(!h.length)return '';const H=h.slice(-20);let th=0,tn=0;h.forEach(x=>{th+=x.hits;tn+=x.n});
+ const bars=H.map(x=>{const r=x.hits/x.n;return `<div class="${r>.25?'hi':''}" style="height:${Math.max(3,r*100)}%"><span>${x.hits}/${x.n}</span></div>`}).join('');
+ const sum=k=>h.reduce((a,x)=>[a[0]+x[k][0],a[1]+x[k][1],a[2]+x[k][2]],[0,0,0]);
+ return `<h3>Все серии в этом браузере</h3><div class="bars">${bars}</div><p class="note">Столбик одна серия, оранжевые выше случайных 25 %. Всего попаданий ${th} из ${tn}: <b>${verdict(th,tn,.25)}</b>.</p>
+ <table><tr><th>За всё время</th><th>Совпало</th><th>Случай</th><th>Вывод</th></tr>${row('Предметные свойства',sum('obj'))}${row('Переводы символов',sum('tr'))}${row('Пришло и не знаю',sum('come'))}${row('Узнал и своё',sum('other'))}</table>`}
+function drawHist(){$('histBox').innerHTML=histHtml();$('dictBox').innerHTML=''}
+$('dictBtn').onclick=()=>{const d=getJ(DKEY);if(!d.length){$('dictBox').innerHTML='<p class="note">Словарь пуст: в нём появятся символы после первых сессий.</p>';return}
+ const by={};d.filter(r=>r.sym&&r.tr&&r.tr.length).forEach(r=>{const b=by[r.sym]=by[r.sym]||{n:0,h:0,t:0,c:0,props:{}};b.n++;b.h+=r.trHit;b.t+=r.tr.length;b.c+=r.trCh*r.tr.length;r.tr.forEach(p=>{b.props[p]=b.props[p]||[0,0];b.props[p][0]++})});
+ const rows=Object.entries(by).sort((a,b)=>b[1].n-a[1].n).map(([s,b])=>{const st2=b.n<5?'пробная':(binomTail(b.h,b.t,b.c/b.t)<.2?'рабочая':'не подтверждается');
+  return `<tr><td>${s}</td><td>${b.n}</td><td>${Object.keys(b.props).sort((x,y)=>b.props[y][0]-b.props[x][0]).slice(0,3).join(', ')}</td><td>${pct(b.h/b.t)} / ${pct(b.c/b.t)}</td><td class="${st2==='рабочая'?'y':st2==='пробная'?'':'x'}">${st2}</td></tr>`}).join('');
+ const hr={};d.forEach(r=>{const x=hr[r.hour]=hr[r.hour]||[0,0];x[0]++;if(r.sym)x[1]++});
+ const hrs=['утро','день','вечер','ночь'].filter(k=>hr[k]).map(k=>`${k}: образов ${hr[k][0]}, символов ${hr[k][1]} (${pct(hr[k][1]/hr[k][0])})`).join('; ');
+ $('dictBox').innerHTML=`<h3>Личный словарь символов</h3><table><tr><th>Символ</th><th>Раз</th><th>Частый перевод</th><th>Совпало / случай</th><th>Пара</th></tr>${rows||'<tr><td colspan="5" class="note">Символов с переводом пока нет.</td></tr>'}</table>
+ <p class="note">Пара пробная, пока символ пришёл меньше пяти раз. Рабочая, если перевод совпадает заметно чаще случая. «Не подтверждается» значит, что ваш перевод этого символа пока не работает: попробуйте переводить его через предметный слой.</p>${hrs?`<h3>Время сессий</h3><p class="note">${hrs}.</p>`:''}
+ <button class="btn ghost" id="clrBtn">Очистить словарь и историю</button>`;
+ $('clrBtn').onclick=()=>{if(confirmClear()){putJ(DKEY,[]);putJ(HKEY,[]);drawHist()}}};
+let clr=0;function confirmClear(){clr++;if(clr<2){$('clrBtn').textContent='Нажмите ещё раз, чтобы стереть всё';return false}clr=0;return true}
+$('againBtn').onclick=()=>{st.items=[];st.i=0;st.saved=false;stage(1)};
+load();document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.mode));document.querySelectorAll('#len button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.n));modeUI();
+if(st.stage>1&&!st.items.length&&st.stage!==2)st.stage=1;stage(st.stage||1);
+</script>
+</body>
+</html>
