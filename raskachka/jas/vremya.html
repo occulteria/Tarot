@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Тренажёр 7 «Время суток на фото». Модуль «Ясновидение». Occulteria</title>
+<style>
+:root{--light:#F3EDE5;--dark:#161616;--acc:#DF481A;--mid:#8a8378;--line:#d9d0c4;--paper:#fff9f1;--ok:#2f6b3a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--light);color:var(--dark);font-family:"Times New Roman",Times,"Liberation Serif",serif;font-size:18px;line-height:1.45}
+body{-webkit-tap-highlight-color:transparent}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 60px}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mid)}
+h1{font-weight:normal;font-size:40px;line-height:1.05;margin:10px 0 8px}h1 span{color:var(--acc)}
+h2{font-weight:normal;font-size:28px;margin:4px 0 10px}
+h3{font-weight:normal;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:16px 0 6px}
+p{margin:0 0 10px}.lead{font-size:19px;max-width:680px}.note{font-size:15px;color:#4a463f}
+ol.how{margin:6px 0 12px 22px;font-size:17px}ol.how li{margin:4px 0}
+.steps{display:flex;border-top:1px solid var(--dark);border-bottom:1px solid var(--dark);margin:20px 0 22px}
+.steps div{flex:1;padding:9px 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mid);border-right:1px solid var(--line)}
+.steps div:last-child{border-right:none}.steps div b{display:block;font-weight:normal;font-size:20px;letter-spacing:0;color:var(--line)}
+.steps div.on{background:var(--dark);color:var(--light)}.steps div.on b{color:var(--acc)}.steps div.done b{color:var(--dark)}
+.stage{display:none}.stage.on{display:block}
+.btn{display:inline-block;background:var(--dark);color:var(--light);border:none;padding:13px 22px;font:inherit;font-size:16px;letter-spacing:.06em;cursor:pointer;margin:6px 8px 6px 0}
+.btn:disabled{opacity:.3;cursor:default}.btn.ghost{background:none;color:var(--dark);border:1px solid var(--dark)}.btn.acc{background:var(--acc)}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 10px}.opts.two{grid-template-columns:1fr 1fr}.opts.three{grid-template-columns:repeat(3,1fr)}
+.opts button{background:#fff;border:1px solid var(--dark);font:inherit;font-size:15px;padding:10px 4px;cursor:pointer;color:var(--dark);line-height:1.2}
+.opts button small{display:block;font-size:12px;color:var(--mid)}
+.opts button.on{background:var(--dark);color:var(--light)}.opts button.on small{color:#cfc6bb}
+.box{border:1px solid var(--dark);background:var(--paper);padding:14px 16px;margin:12px 0}
+.box .l{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);display:block;margin-bottom:6px}
+.code{font-size:40px;letter-spacing:.12em;line-height:1.1}
+.prog{font-size:15px;letter-spacing:.14em;color:var(--mid);text-transform:uppercase}.prog b{color:var(--acc);font-weight:normal}
+.locked{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:4px 0 10px}
+.part{border-left:3px solid var(--dark);padding:2px 0 2px 14px;margin:14px 0}
+.part .hd{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mid)}
+.wheel{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.wheel svg{width:190px;height:190px}
+.wheel path{cursor:pointer;stroke:#F3EDE5;stroke-width:2}
+.wheel path.on{stroke:#161616;stroke-width:5}
+.sw{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sw button{position:relative;border:1px solid var(--dark);background:#fff;padding:0;cursor:pointer;text-align:left;font:inherit}
+.sw button svg{width:100%;height:auto;display:block}
+.sw button .n{display:block;padding:6px 10px;font-size:15px}
+.sw button.pick{outline:4px solid var(--dark);outline-offset:2px}
+.sw button.target{outline:5px solid var(--acc);outline-offset:3px}.sw button.target .n:after{content:" · цель";color:var(--acc)}
+.sw.lock button{cursor:default}
+.res{border-left:3px solid var(--acc);padding:6px 0 6px 16px;margin:16px 0}.res .big{font-size:30px;line-height:1.1}
+.tag{display:inline-block;border:1px solid var(--dark);padding:5px 10px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+td,th{border-top:1px solid var(--line);padding:7px 5px;text-align:left;font-weight:normal;vertical-align:top}
+th{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid)}
+.y{color:var(--ok)}.x{color:var(--acc)}
+.chip{display:inline-block;width:18px;height:18px;border:1px solid #0003;vertical-align:-4px;margin-right:6px}
+.bars{display:flex;align-items:flex-end;gap:4px;height:90px;border-bottom:1px solid var(--dark);margin:18px 0 4px}
+.bars div{flex:1;max-width:34px;background:var(--dark);position:relative}.bars div.hi{background:var(--acc)}
+.bars div span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px;color:var(--mid)}
+.timer{font-size:46px;letter-spacing:.1em}
+.foot{font-size:13px;color:var(--mid);margin-top:30px;border-top:1px solid var(--line);padding-top:10px}
+@media(max-width:600px){h1{font-size:31px}.wrap{padding:20px 14px 50px}.steps div{font-size:9px;letter-spacing:.06em;padding:7px 2px}.opts{grid-template-columns:1fr 1fr}.wheel svg{width:170px;height:170px}}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.ph button{position:relative;border:1px solid var(--dark);background:#fff;padding:0;cursor:pointer;text-align:left;font:inherit}
+.ph button img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:#d9d0c4}
+.ph button .n{display:block;padding:6px 10px 2px;font-size:15px}
+.ph button .cr{display:block;padding:0 10px 6px;font-size:12px;color:var(--mid)}.ph button .cr a{color:var(--mid)}
+.ph button.pick{outline:4px solid var(--dark);outline-offset:2px}
+.ph button.target{outline:5px solid var(--acc);outline-offset:3px}.ph button.target .n:after{content:" · цель";color:var(--acc)}
+.ph.lock button{cursor:default}
+textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--dark);background:#fff}
+.opts{grid-template-columns:repeat(3,1fr)}
+@media(max-width:600px){.ph{grid-template-columns:1fr}table{font-size:13px;table-layout:fixed}td,th{padding:6px 3px;word-wrap:break-word}th{font-size:9px;letter-spacing:.04em}td:first-child,th:first-child{width:30%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="kicker">Occulteria · Раскачка восприятия · Модуль «Ясновидение» · Тренажёр 7</div>
+<h1>Время суток <span>на фото</span></h1>
+<p class="lead">Тренажёр выбирает фотографию и прячет её. Вы с закрытыми глазами ждёте первого света на экране и запоминаете его без слов. Потом делаете пять отметок: время суток, источник, направление, тени, тепло. Отметки закрываются, и только после этого появляются четыре фотографии. Тренажёр считает каждую отметку отдельно и сравнивает со случаем.</p>
+
+<div class="steps"><div data-s="1"><b>1</b>Настройка</div><div data-s="2"><b>2</b>Сессия</div><div data-s="3"><b>3</b>Отметки</div><div data-s="4"><b>4</b>Выбор</div><div data-s="5"><b>5</b>Итог</div></div>
+
+<div class="stage" id="s1">
+<h2>Настройка серии</h2>
+<h3>Длина серии</h3>
+<div class="opts three" id="len"><button data-v="5">5 целей</button><button data-v="10" class="on">10 целей</button><button data-v="20">20 целей</button></div>
+<h3>Как работать</h3>
+<ol class="how">
+<li>Перед серией минуту не смотрите на лампу, окно и экран телефона. Сядьте спиной к окну или боком к лампе.</li>
+<li>Нажмите «Загадать цель», посмотрите на номер, закройте глаза и скажите про себя: «Пусть придёт». Ждите первого света до двух минут.</li>
+<li>Задайте экрану пять вопросов по порядку: где светлее, какие тени, тепло или холодно, солнце и небо или лампы и огонь, какое время. Запоминайте свет, который пришёл первым, до предмета.</li>
+<li>Откройте глаза и отметьте. Если свойство не пришло, оставьте «не пришло»: пропуск честнее догадки и не портит счёт. Свои слова можно записать в словарь.</li>
+<li>Нажмите «Закрыть отметки». Только тогда откроются четыре фотографии. Выберите одну.</li>
+</ol>
+<p class="note">Утро и вечер объединены в «низкое солнце»: по одному снимку их почти не различить. Огонь отнесён к искусственному свету. Если на снимке свойство нельзя определить уверенно (например, направление на ночной улице со множеством фонарей), оно в этой цели не считается.</p>
+<button class="btn" id="startBtn">Начать серию</button>
+<div id="histBox"></div>
+</div>
+
+<div class="stage" id="s2">
+<div class="prog" id="prog"></div>
+<div id="pause" style="display:none">
+<h2>Пауза между целями</h2>
+<p>Закройте глаза, опустите внимание в Муладхару, в основание позвоночника, и посмотрите на свой фон, пока он не станет обычным. Свет прошлой фотографии не должен перейти в новую.</p>
+<div class="timer" id="timer"></div>
+</div>
+<div id="pre">
+<h2>Цель ещё не загадана</h2>
+<p>Войдите в состояние. Когда будете готовы, нажмите кнопку: фотография выберется случайно и закроется.</p>
+<button class="btn" id="drawBtn">Загадать цель</button>
+</div>
+<div id="post" style="display:none">
+<div class="locked">Цель загадана и закрыта</div>
+<div class="box"><span class="l">Номер цели</span><div class="code" id="code"></div><p class="note" style="margin-top:6px">Посмотрите на номер, закройте глаза и скажите про себя: «Пусть придёт». Какой свет на этой фотографии?</p></div>
+<p class="note">Глаза закрыты до конца сессии. Где светлее? Какие тени? Тепло или холодно? Потом, если придёт: источник и время.</p>
+<button class="btn" id="endBtn">Сессия закончена</button>
+</div>
+</div>
+
+<div class="stage" id="s3">
+<div class="prog" id="prog3"></div>
+<h2>Отметки</h2>
+<p class="note">Отмечайте то, что пришло. «Не пришло» не считается ошибкой и не участвует в счёте. Повторное нажатие снимает отметку.</p>
+<div id="marks"></div>
+<h3>Свои слова</h3>
+<p class="note">Необязательно. Запишите ощущение так, как оно пришло: «свет снизу», «лучи», «блики на воде», «как в бане». После открытия цели вы оцените запись.</p>
+<textarea id="dict" rows="2" placeholder="например: светлое пятно справа, тепло на щеке"></textarea>
+<div style="margin-top:12px"><button class="btn ghost" id="noneBtn">Ничего не пришло</button>
+<button class="btn acc" id="lockBtn">Закрыть отметки и показать фото</button></div>
+</div>
+
+<div class="stage" id="s4">
+<div class="prog" id="prog4"></div>
+<h2 id="h4t">Выберите фотографию</h2>
+<div class="box" id="carry"></div>
+<p class="note" id="pickHint">Выбирайте сначала по стороне света и теням, потом по теплу. Время суток и источник проверяйте последними.</p>
+<div class="ph" id="ph"></div>
+<button class="btn" id="okBtn" disabled>Подтвердить выбор</button>
+<div id="after" style="display:none"><div class="res" id="itemRes"></div><div id="check"></div><div id="dictRate"></div><button class="btn" id="nextBtn">Следующая цель</button></div>
+</div>
+
+<div class="stage" id="s5">
+<h2>Итог серии</h2>
+<div id="sum"></div>
+<button class="btn" id="againBtn">В начало</button>
+</div>
+
+<div class="foot">Случайность берётся из криптографического генератора браузера. История, профиль и словарь хранятся только в этом браузере на этом устройстве. Фотографии: Unsplash, авторы указаны после открытия каждой цели; значения света у каждого снимка проставлены вручную, неоднозначные свойства не считаются. Модуль «Ясновидение», урок 7 «Свет», главы 8, 9, 14 и 15.</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='occulteria_jas07_pos',HKEY='occulteria_jas07_hist',LKEY='occulteria_jas07_log',DKEY='occulteria_jas07_dict';
+const POOL=[["photo-1792153809006-f9887f047f34", "Jaipreet Singh", "jpreet", "low", "sun", "back", "hard", "warm"], ["photo-1760615303651-b17dc22ce0c9", "Florian Schindler", "flo_raw", "low", "sun", "back", "hard", "warm"], ["photo-1760333333994-c9e96421c936", "Vladyslav Tobolenko", "tobolenkoph", "low", "sun", "front", "hard", "warm"], ["photo-1562213773-77f4c4251067", "mknd", "m_k_nd", "low", "sun", "back", "hard", "warm"], ["photo-1744415722575-3139d3f23be0", "Meg von Haartman", "traveleroohlala", "low", "sun", "back", null, "warm"], ["photo-1646503474538-2b74022fe22b", "Kim R-K", "kim_riverskirby", "dusk", "diff", "back", "none", null], ["photo-1641927854144-3c2c11371272", "Marvin Zettl", "nirvamo", "night", "art", "top", "none", "cold"], ["photo-1578991131717-c5f8ff4dff06", "Julian Hochgesang", "julianhochgesang", "night", "art", null, "none", "warm"], ["photo-1507664224104-296e39ab59e6", "Marco Trassini", "marcoconut", "dusk", "mix", null, "none", null], ["photo-1678713444661-619b960f7e5f", "Miguel Alcântara", "miguelalcantara", "night", "art", null, "soft", "warm"], ["photo-1763930080298-75a8c68a2efb", "Олександр Білоцерківець", "kagan_4854", "night", "art", null, "none", "warm"], ["photo-1674244988698-0bfc39dad0d0", "Rolf Schmidbauer", "rolf_schmidbauer", "day", "sun", null, null, "neut"], ["photo-1764077473882-54c8113eaa35", "Jeffrey Eisen", "jeisen", "hi", "sun", "back", null, "neut"], ["photo-1710344062492-3317c79f2848", "Tatiana Reusche", "reusche", "day", "diff", "all", "none", "neut"], ["photo-1446491429004-809880bd132e", "Alex Hockett", "ahock", "day", "diff", "all", "none", "neut"], ["photo-1712111858775-eae10c87261f", "Caroline Ross", "caroline_ross", "dusk", "mix", "all", "none", null], ["photo-1541616138747-f4a42c7f0668", "Dan Gold", "danielcgold", "day", "sun", "right", "hard", "neut"], ["photo-1498721001322-6be054e21aca", "Tim Mossholder", "timmossholder", "day", "mix", "back", "soft", "warm"], ["photo-1781507385125-aca3f6b6c83e", "X F", "aizerd", null, "sun", "back", "hard", "warm"], ["photo-1615080253160-beb814272000", "Brian Hannafious", "xath", "day", "diff", "all", "none", "cold"], ["photo-1701414594500-06d85146d5e1", "Alex Crosbie", "thecrosbie", "day", "diff", "all", "none", "neut"], ["photo-1795833963867-9bf6532db537", "Minh Đức", "meanduck", "day", "diff", "all", "none", "cold"], ["photo-1624258391922-0b3056c471e7", "engin akyurt", "enginakyurt", "night", "art", "right", "soft", "warm"], ["photo-1786640660909-a77524348b82", "Harsh Meena", "harsh_clicks", "night", "art", "left", "soft", "warm"], ["photo-1768548273848-ebab6f26b48c", "Interial Co.", "alataria", "day", "mix", "right", "soft", "neut"], ["photo-1725215647161-2eb8485222ae", "Lucas Gallone", "lucasgallone", "dusk", "mix", null, "none", "cold"], ["photo-1611333699791-ea455cf27c65", "cody gallo", "gallocody", "dusk", "mix", "all", "none", "cold"], ["photo-1568728686504-75b2f667ee2a", "Szabo Viktor", "vmxhu", "dusk", "mix", null, "none", null], ["photo-1659284994839-ff7ee90490ac", "Aiva Apsite", "aivenieks", "day", "sun", "right", "hard", "neut"], ["photo-1612179728770-3b382ab5c13e", "Ahmed Boujaafar", "ahmedb", "day", "sun", null, "hard", "neut"], ["photo-1475483768296-6163e08872a1", "Mike Erskine", "mikejerskine", "night", "art", null, "soft", "warm"], ["photo-1556191327-74de5f9921db", "Timon Wanner", "77timon", "dusk", "mix", null, "none", null], ["photo-1549375463-8cbc18ca3f24", "Waranont (Joe)", "tricell1991", "night", "art", "all", "none", null], ["photo-1693215228062-42ada5eab357", "Victor Antonov", "wwwwwictor", "dusk", "diff", null, "none", "cold"], ["photo-1641159930908-e9eb9ccdc002", "Andrea De Santis", "santesson89", null, "art", "top", "none", "neut"], ["photo-1795255479079-66eecc1d56c6", "De An Sun", "andyadcon", "day", "diff", "back", "soft", "neut"], ["photo-1794306510164-79b52aabde16", "Rajesh Rajput", "rrajputphotography", "night", "art", null, "soft", "warm"], ["photo-1759134381160-3c9f3ce570ff", "Connie de Vries", "conniedevries", "day", "sun", "front", "hard", "neut"], ["photo-1763477899359-c0f85f1bd6c5", "Spencer Plouzek", "theguccer2100", null, "sun", "left", "hard", "warm"], ["photo-1679120945656-e2608dbd556c", "Shaun Danny", "shaunxd", "low", "sun", "front", "hard", "warm"], ["photo-1766187797281-d1c70d798376", "Stacy", "stacysuxx", "day", "diff", "all", "none", "neut"], ["photo-1647184223407-ef8273a6822c", "Sourajit Hazra", "abhay95", "hi", "sun", null, "hard", "neut"]].map(r=>({u:r[0],a:r[1],n:r[2],t:r[3],s:r[4],d:r[5],h:r[6],w:r[7]}));
+const PR=[
+ {k:'t',name:'Время суток',v:{hi:'высокое солнце',day:'дневной свет',low:'низкое солнце',dusk:'сумерки',night:'ночь'}},
+ {k:'s',name:'Источник',v:{sun:'солнце',diff:'рассеянный',art:'искусственный',mix:'смешанный'}},
+ {k:'d',name:'Направление',v:{left:'слева',right:'справа',back:'против света',front:'от зрителя',top:'сверху',all:'со всех сторон'}},
+ {k:'h',name:'Тени',v:{hard:'резкие',soft:'мягкие',none:'нет'}},
+ {k:'w',name:'Тепло',v:{warm:'тёплый',neut:'нейтральный',cold:'холодный'}}];
+const HINT={s:'Огонь и свечи относятся к искусственному. Смешанный: небо или окно вместе с лампами.',d:'Считается от места, откуда сделан снимок. «Против света»: источник впереди, тени к вам.',t:'Утро и вечер объединены в «низкое солнце». Сумерки: солнца уже нет, небо светлое.'};
+function freq(k){const c={};let n=0;POOL.forEach(p=>{if(p[k]){c[p[k]]=(c[p[k]]||0)+1;n++}});for(const x in c)c[x]/=n;return c}
+const FQ={};PR.forEach(p=>FQ[p.k]=freq(p.k));
+function rint(n){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rint(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function binomTail(k,n,p){if(k<=0)return 1;if(n>400){const m=n*p,sd=Math.sqrt(n*p*(1-p))||1,z=(k-.5-m)/sd;const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),q=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?q:1-q}let s=0;for(let i=k;i<=n;i++){let c=1;for(let j=0;j<i;j++)c=c*(n-j)/(j+1);s+=c*Math.pow(p,i)*Math.pow(1-p,n-i)}return s}
+function verdict(h,n,p){if(!n)return 'нет отметок';const pv=binomTail(h,n,p);if(pv<.05)return 'заметно выше случая';if(pv<.2)return 'немного выше случая';if(h<n*p-Math.sqrt(n*p*(1-p)))return 'ниже случая';return 'на уровне случая'}
+function pct(x){return Math.round(x*100)+' %'}
+function img(u,w){return `https://images.unsplash.com/${u}?w=${w}&h=${Math.round(w*2/3)}&fit=crop&q=70&fm=jpg`}
+function credit(p){return `Фото: <a href="https://unsplash.com/@${p.n}?utm_source=occulteria&utm_medium=referral" target="_blank" rel="noopener">${p.a}</a> / <a href="https://unsplash.com/?utm_source=occulteria&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>`}
+function clockBin(h){return h>=5&&h<11?'утро':h>=11&&h<17?'день':h>=17&&h<22?'вечер':'ночь'}
+let st={stage:1,n:10,items:[],i:0};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{const s=localStorage.getItem(KEY);if(s)st=JSON.parse(s)}catch(e){}}
+function getJ(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
+function putJ(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function steps(n){document.querySelectorAll('.steps div').forEach(d=>{const s=+d.dataset.s;d.classList.toggle('on',s===n);d.classList.toggle('done',s<n)})}
+function stage(n){st.stage=n;save();document.querySelectorAll('.stage').forEach(s=>s.classList.toggle('on',s.id==='s'+n));steps(n);window.scrollTo(0,0);
+ if(n===1)$('histBox').innerHTML=histHtml();if(n===2)showItem();if(n===3)showMarks();if(n===4)showChoice();if(n===5)summary()}
+document.querySelectorAll('#len button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#len button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.n=+b.dataset.v});
+$('startBtn').onclick=()=>{st.items=[];st.i=0;st.t0=new Date().toLocaleString('ru-RU');st.saved=false;st.pauseUntil=0;stage(2)};
+function cur(){return st.items[st.i]}
+let tmr=null;
+function showItem(){$('prog').innerHTML=`Цель <b>${st.i+1}</b> из ${st.n}`;const it=cur();clearInterval(tmr);
+ const wait=Math.max(0,Math.ceil(((st.pauseUntil||0)-Date.now())/1000));
+ if(!it&&wait>0){$('pause').style.display='block';$('pre').style.display='none';$('post').style.display='none';
+  const tick=()=>{const w=Math.max(0,Math.ceil((st.pauseUntil-Date.now())/1000));$('timer').textContent=w+' с';if(w<=0){clearInterval(tmr);showItem()}};tick();tmr=setInterval(tick,500);return}
+ $('pause').style.display='none';$('pre').style.display=it?'none':'block';$('post').style.display=it?'block':'none';if(it)$('code').textContent=it.code}
+function pickTarget(){const recent=getJ(LKEY).slice(-25).map(x=>x.u).concat(st.items.map(x=>POOL[x.t].u));
+ let c=POOL.map((p,i)=>i).filter(i=>!recent.includes(POOL[i].u));if(c.length<5)c=POOL.map((p,i)=>i).filter(i=>!st.items.some(x=>x.t===i));if(!c.length)c=POOL.map((p,i)=>i);return c[rint(c.length)]}
+$('drawBtn').onclick=()=>{const t=pickTarget();const d=new Date();
+ st.items[st.i]={code:String(1000+rint(9000)),t,hour:d.getHours(),marks:{t:null,s:null,d:null,h:null,w:null},dict:'',none:false,locked:false,pick:null};save();showItem()};
+$('endBtn').onclick=()=>stage(3);
+function showMarks(){const it=cur();$('prog3').innerHTML=`Цель <b>${st.i+1}</b> из ${st.n} · номер ${it.code}`;$('dict').value=it.dict||'';
+ if(it.none){$('marks').innerHTML='<div class="box"><span class="l">Ничего не пришло</span><p class="note">Выбор будет наугад, свойства не считаются. Это честный результат.</p><button class="btn ghost" id="undo">Всё-таки что-то было</button></div>';$('undo').onclick=()=>{it.none=false;save();showMarks()};$('noneBtn').style.display='none';return}
+ $('noneBtn').style.display='inline-block';
+ $('marks').innerHTML=PR.map(p=>`<h3>${p.name}</h3>${HINT[p.k]?`<p class="note">${HINT[p.k]}</p>`:''}<div class="opts ${Object.keys(p.v).length===3?'three':''}" data-k="${p.k}">${Object.entries(p.v).map(([v,n])=>`<button data-v="${v}" class="${it.marks[p.k]===v?'on':''}">${n}</button>`).join('')}</div>`).join('');
+ document.querySelectorAll('#marks .opts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=g.dataset.k,v=b.dataset.v;it.marks[k]=it.marks[k]===v?null:v;save();showMarks()}))}
+$('dict').oninput=()=>{const it=cur();if(it){it.dict=$('dict').value;save()}};
+$('noneBtn').onclick=()=>{const it=cur();it.none=true;it.marks={t:null,s:null,d:null,h:null,w:null};save();showMarks()};
+function diffCount(a,b){let n=0;PR.forEach(p=>{if(a[p.k]&&b[p.k]&&a[p.k]!==b[p.k])n++});return n}
+function makeOpts(t){const T=POOL[t];let c=POOL.map((p,i)=>i).filter(i=>i!==t&&diffCount(T,POOL[i])>=2&&(POOL[i].t!==T.t||POOL[i].s!==T.s));
+ shuffle(c);const res=[t];for(const i of c){if(res.length===4)break;if(res.every(j=>diffCount(POOL[j],POOL[i])>=1))res.push(i)}
+ for(const i of c){if(res.length===4)break;if(!res.includes(i))res.push(i)}return res}
+$('lockBtn').onclick=()=>{const it=cur();it.dict=$('dict').value.trim();it.locked=true;it.opts=makeOpts(it.t);it.ord=shuffle([0,1,2,3]);save();stage(4)};
+function markTxt(m){const a=[];PR.forEach(p=>{if(m[p.k])a.push(p.name.toLowerCase()+': '+p.v[m[p.k]])});return a.length?a.join('; '):'пусто'}
+function showChoice(){const it=cur();$('prog4').innerHTML=`Цель <b>${st.i+1}</b> из ${st.n} · номер ${it.code}`;
+ $('carry').innerHTML='<span class="l">Отметки закрыты</span><p class="note">'+(it.none?'Ничего не пришло.':markTxt(it.marks))+'</p>'+(it.dict?`<p class="note">Свои слова: «${esc(it.dict)}»</p>`:'');
+ const done=!!it.done;
+ $('ph').innerHTML=it.ord.map((k,j)=>{const p=POOL[it.opts[k]];return `<button data-k="${k}" class="${it.pick===k?'pick':''} ${done&&k===0?'target':''}"><img src="${img(p.u,720)}" alt="Вариант ${j+1}" loading="eager"><span class="n">Вариант ${j+1}</span>${done?`<span class="cr">${credit(p)}</span>`:''}</button>`}).join('');
+ $('ph').classList.toggle('lock',done);$('okBtn').style.display=done?'none':'inline-block';$('after').style.display=done?'block':'none';$('pickHint').style.display=done?'none':'block';$('h4t').textContent=done?'Цель открыта':'Выберите фотографию';
+ if(done)reveal(it);else{$('okBtn').disabled=it.pick===null;$('ph').querySelectorAll('button').forEach(b=>b.onclick=()=>{it.pick=+b.dataset.k;save();showChoice()})}}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function score(it){const T=POOL[it.t];it.res={};if(!it.none)PR.forEach(p=>{const m=it.marks[p.k];if(m&&T[p.k])it.res[p.k]={hit:m===T[p.k],ch:FQ[p.k][m]||0,m,v:T[p.k]}});it.choiceHit=it.pick===0;
+ const log=getJ(LKEY);log.push({u:T.u,t:it.t,hour:it.hour,marks:it.marks,none:it.none,res:it.res,ch:it.choiceHit,date:Date.now()});putJ(LKEY,log)}
+$('okBtn').onclick=()=>{const it=cur();if(it.pick===null)return;it.done=true;score(it);save();showChoice()};
+function reveal(it){const T=POOL[it.t];
+ $('itemRes').innerHTML=`<div class="big">${it.choiceHit?'<span class="y">Выбор совпал с целью</span>':'<span class="x">Выбор не совпал</span>'}</div><p class="note">Случай при выборе из четырёх: 25 %. Цель отмечена оранжевой рамкой.</p>`;
+ let h='<table><tr><th>Свойство</th><th>Ваша отметка</th><th>На фото</th><th>Итог</th><th>Случай</th></tr>';
+ PR.forEach(p=>{const m=it.marks[p.k],v=T[p.k];let r,c='';
+  if(it.none||!m){r='<span class="note">не отмечено</span>'}else if(!v){r='<span class="note">на снимке не определено, не считается</span>'}else{const ok=m===v;r=ok?'<span class="y">совпало</span>':'<span class="x">нет</span>';c=pct(FQ[p.k][m]||0)}
+  h+=`<tr><td>${p.name}</td><td>${m?p.v[m]:'·'}</td><td>${v?p.v[v]:'не определено'}</td><td>${r}</td><td>${c}</td></tr>`});
+ $('check').innerHTML=h+'</table><p class="note">Случай для отметки: доля фотографий подборки с таким же значением. Чем реже значение, тем дороже совпадение.</p>';
+ if(it.dict){const d=getJ(DKEY);const e=d.find(x=>x.code===it.code&&x.u===T.u);const cur_=e?e.r:null;
+  $('dictRate').innerHTML=`<div class="box"><span class="l">Ваши слова</span><p>«${esc(it.dict)}»</p><p class="note">Сравните со снимком и оцените запись.</p><div class="opts three" id="dr"><button data-v="y" class="${cur_==='y'?'on':''}">совпало</button><button data-v="p" class="${cur_==='p'?'on':''}">частично</button><button data-v="n" class="${cur_==='n'?'on':''}">не совпало</button></div></div>`;
+  $('dr').querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=getJ(DKEY);const i=d.findIndex(x=>x.code===it.code&&x.u===T.u);const rec={code:it.code,u:T.u,w:it.dict,r:b.dataset.v,date:Date.now()};if(i>=0)d[i]=rec;else d.push(rec);putJ(DKEY,d);reveal(it)})}
+ else $('dictRate').innerHTML=''}
+$('nextBtn').onclick=()=>{st.i++;st.pauseUntil=Date.now()+15000;if(st.i>=st.n){stage(5)}else{save();stage(2)}};
+function agg(items){const A={};PR.forEach(p=>A[p.k]={n:0,h:0,e:0});let cn=0,ch=0;
+ items.forEach(it=>{if(!it.res)return;cn++;if(it.ch||it.choiceHit)ch++;for(const k in it.res){A[k].n++;A[k].e+=it.res[k].ch;if(it.res[k].hit)A[k].h++}});return{A,cn,ch}}
+function table(g){let h='<table><tr><th>Отметка</th><th>Отмечено</th><th>Совпало</th><th>Ждали бы от случая</th><th>Вывод</th></tr>';
+ PR.forEach(p=>{const a=g.A[p.k];const pb=a.n?a.e/a.n:0;h+=`<tr><td>${p.name}</td><td>${a.n}</td><td>${a.h}${a.n?' ('+pct(a.h/a.n)+')':''}</td><td>${a.n?(a.e.toFixed(1).replace('.',',')+' ('+pct(pb)+')'):'·'}</td><td>${verdict(a.h,a.n,pb)}</td></tr>`});
+ h+=`<tr><td>Выбор фото</td><td>${g.cn}</td><td>${g.ch}${g.cn?' ('+pct(g.ch/g.cn)+')':''}</td><td>${g.cn?((g.cn*.25).toFixed(1).replace('.',',')+' (25 %)'):'·'}</td><td>${verdict(g.ch,g.cn,.25)}</td></tr>`;return h+'</table>'}
+function summary(){const items=st.items.filter(x=>x&&x.done).map(x=>({res:x.res,choiceHit:x.choiceHit}));const g=agg(items);
+ if(!st.saved){const H=getJ(HKEY);H.push({date:st.t0,n:items.length,ch:g.ch});putJ(HKEY,H);st.saved=true;save()}
+ $('sum').innerHTML=`<p>Целей в серии: ${items.length}. По каждой отметке тренажёр сравнивает число совпадений с тем, что дал бы случай при ваших же отметках.</p>`+table(g)+profileHtml();}
+function bias(log){let h='<h3>Уклоны</h3><p class="note">Как часто вы ставите каждое значение и как часто оно встречается на целях. Значение, которое вы ставите заметно чаще, чем оно бывает, отмечайте строже: только при ясных признаках (глава 8 и 14 урока).</p>';
+ PR.forEach(p=>{const mine={},tgt={};let n=0;log.forEach(x=>{const m=x.marks&&x.marks[p.k];if(!m||x.none)return;n++;mine[m]=(mine[m]||0)+1});if(n<5)return;
+  h+=`<table><tr><th>${p.name}</th><th>Ваши отметки</th><th>На целях</th></tr>`+Object.entries(p.v).map(([v,nm])=>{const a=(mine[v]||0)/n,b=FQ[p.k][v]||0;const flag=a>b*1.6&&a-b>.12?' <span class="x">часто</span>':'';return `<tr><td>${nm}</td><td>${pct(a)}${flag}</td><td>${pct(b)}</td></tr>`}).join('')+'</table>'});
+ const bins={утро:{},день:{},вечер:{},ночь:{}},bn={утро:0,день:0,вечер:0,ночь:0};log.forEach(x=>{const m=x.marks&&x.marks.t;if(!m||x.none||x.hour===undefined)return;const b=clockBin(x.hour);bn[b]++;bins[b][m]=(bins[b][m]||0)+1});
+ if(Object.values(bn).filter(v=>v>=3).length>=2){h+='<h3>Время сессии и отметка времени</h3><p class="note">Если вечером у вас чаще «низкое солнце» и «сумерки», а днём «дневной свет», на отметку влияет ваше собственное время, а не цель.</p><table><tr><th>Когда шла сессия</th>'+Object.values(PR[0].v).map(v=>`<th>${v}</th>`).join('')+'</tr>';
+  for(const b in bins){if(bn[b]<3)continue;h+=`<tr><td>${b} (${bn[b]})</td>`+Object.keys(PR[0].v).map(v=>`<td>${pct((bins[b][v]||0)/bn[b])}</td>`).join('')+'</tr>'}h+='</table>'}
+ return h}
+function dictHtml(){const d=getJ(DKEY);if(!d.length)return '';const g={};d.forEach(x=>{const k=x.w.toLowerCase().replace(/\s+/g,' ').trim();g[k]=g[k]||{y:0,p:0,n:0};g[k][x.r]++});
+ const rows=Object.entries(g).sort((a,b)=>(b[1].y+b[1].p+b[1].n)-(a[1].y+a[1].p+a[1].n)).slice(0,30);
+ return '<h3>Словарь</h3><p class="note">Ваши слова и как они совпадали. Слова, которые повторяются и совпадают, надёжнее учебных.</p><table><tr><th>Запись</th><th>Совпало</th><th>Частично</th><th>Нет</th></tr>'+rows.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.y}</td><td>${v.p}</td><td>${v.n}</td></tr>`).join('')+'</table>'}
+function profileHtml(){const log=getJ(LKEY);if(!log.length)return '';const g=agg(log.map(x=>({res:x.res,ch:x.ch})));
+ let h=`<h3>Профиль за всё время</h3><p class="note">Сессий: ${log.length}. Для общей картины нужно двадцать-тридцать сессий, для вывода по отдельной отметке около пятидесяти.</p>`+table(g);
+ const best=PR.filter(p=>{const a=g.A[p.k];return a.n>=8&&binomTail(a.h,a.n,a.e/a.n)<.2});
+ if(best.length)h+=`<p class="note">Выше случая у вас: ${best.map(p=>p.name.toLowerCase()).join(', ')}. Этим отметкам можно доверять больше. Остальные ставьте только при ясных признаках.</p>`;
+ return h+bias(log)+dictHtml()}
+function histHtml(){const H=getJ(HKEY);if(!H.length)return '';return '<h3>Прошлые серии</h3><table><tr><th>Дата</th><th>Целей</th><th>Выбор совпал</th></tr>'+H.slice(-10).reverse().map(x=>`<tr><td>${x.date}</td><td>${x.n}</td><td>${x.ch}</td></tr>`).join('')+'</table>'+profileHtml()+'<button class="btn ghost" id="resetBtn">Стереть историю</button>'}
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='resetBtn'){if(confirm('Стереть историю, профиль и словарь этого тренажёра?')){[HKEY,LKEY,DKEY].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});stage(1)}}});
+$('againBtn').onclick=()=>{st.items=[];st.i=0;stage(1)};
+load();if(st.stage>1&&!(st.items&&st.items.length)&&st.stage!==2)st.stage=1;
+document.querySelectorAll('#len button').forEach(b=>b.classList.toggle('on',+b.dataset.v===st.n));
+stage(st.stage||1);
+
+</script>
+</body>
+</html>
